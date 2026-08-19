@@ -1,0 +1,9 @@
+:root {
+  --sb-font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sb-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sb-space-1: 4px; --sb-space-2: 6px; --sb-space-3: 8px; --sb-space-4: 10px; --sb-space-5: 12px; --sb-space-6: 14px; --sb-space-7: 16px; --sb-space-8: 18px; --sb-space-9: 20px; --sb-space-10: 24px; --sb-space-11: 28px; --sb-space-12: 32px;
+  --sb-radius-xs: 8px; --sb-radius-sm: 11px; --sb-radius-md: 14px; --sb-radius-lg: 16px; --sb-radius-xl: 20px; --sb-radius-2xl: 22px; --sb-radius-3xl: 24px; --sb-radius-pill: 999px;
+  --sb-control-sm: 38px; --sb-control-md: 40px; --sb-control-lg: 48px; --sb-control-xl: 52px;
+  --sb-content-max: 520px;
+  --sb-motion-fast: 120ms ease; --sb-motion-standard: 180ms ease; --sb-motion-sheet: 280ms cubic-bezier(.32,.72,0,1);
+}

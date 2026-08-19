@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body{margin:0;background:#15141a}
+    a{color:inherit;text-decoration:none}
+    ::-webkit-scrollbar{display:none}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+    @keyframes glowPulse{0%,100%{opacity:.55}50%{opacity:1}}
+    @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important}}
+  </style>
+</helmet>
+
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#15141a;padding:36px;box-sizing:border-box;font-family:'Inter',-apple-system,system-ui,sans-serif">
+  <div style="width:402px;height:874px;border-radius:56px;position:relative;overflow:hidden;background:{{ c.bg }};box-shadow:0 40px 100px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.06)">
+    <div style="position:absolute;inset:0;background:{{ c.bgGradient }};pointer-events:none"></div>
+
+    <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:126px;height:37px;border-radius:24px;background:#000;z-index:50"></div>
+
+    <div style="position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px 30px 0">
+      <span style="font-size:15px;font-weight:600;color:{{ c.text }}">9:41</span>
+      <div style="display:flex;align-items:center;gap:6px;color:{{ c.text }}">
+        <svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="6.5" width="3" height="4.5" rx="0.6" fill="currentColor"/><rect x="4.5" y="4.5" width="3" height="6.5" rx="0.6" fill="currentColor"/><rect x="9" y="2.3" width="3" height="8.7" rx="0.6" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx="0.6" fill="currentColor"/></svg>
+        <svg width="26" height="12" viewBox="0 0 26 12"><rect x="0.5" y="0.5" width="22" height="11" rx="3.2" stroke="currentColor" stroke-opacity="0.4" fill="none"/><rect x="2" y="2" width="19" height="8" rx="1.8" fill="currentColor"/></svg>
+      </div>
+    </div>
+
+    <div style="position:absolute;inset:0;display:flex;flex-direction:column;z-index:1">
+      <div style="height:52px;flex-shrink:0"></div>
+
+      <div style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch">
+
+        <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;min-height:100%;padding:0 26px 40px;box-sizing:border-box;animation:fadeUp .4s ease both">
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:36px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+              <div style="width:64px;height:64px;border-radius:20px;background:{{ c.goldGrad }};display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px {{ c.goldSoft }}">
+                <div style="width:22px;height:22px;transform:rotate(45deg);background:{{ c.bg }};border-radius:4px"></div>
+              </div>
+              <div style="font-size:22px;font-weight:800;letter-spacing:3px;color:{{ c.text }}">AUREUM</div>
+              <div style="font-size:13px;color:{{ c.text2 }};letter-spacing:1px">PREMIUM PLAY</div>
+            </div>
+
+            <form onSubmit="{{ submitLogin }}" style="display:flex;flex-direction:column;gap:14px">
+              <div style="font-size:26px;font-weight:700;color:{{ c.text }};margin-bottom:2px">Welcome back</div>
+
+              <div style="display:flex;align-items:center;gap:10px;background:{{ c.inputBg }};border:1px solid {{ loginIdErr }};border-radius:16px;padding:0 16px;height:52px">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="color:{{ c.text3 }};flex-shrink:0"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <input type="text" placeholder="Phone, email or username" value="{{ login.id }}" onChange="{{ onLoginId }}" style="border:none;background:transparent;outline:none;color:{{ c.text }};flex:1;font-size:16px;font-family:inherit"/>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:10px;background:{{ c.inputBg }};border:1px solid {{ loginIdErr }};border-radius:16px;padding:0 16px;height:52px">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="color:{{ c.text3 }};flex-shrink:0"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 018 0v3" stroke="currentColor" stroke-width="2"/></svg>
+                <input type="{{ login.pwType }}" placeholder="Password" value="{{ login.pw }}" onChange="{{ onLoginPw }}" style="border:none;background:transparent;outline:none;color:{{ c.text }};flex:1;font-size:16px;font-family:inherit"/>
+                <button type="button" onClick="{{ toggleLoginPw }}" style="background:none;border:none;padding:4px;color:{{ c.text3 }};cursor:pointer">
+                  <sc-if value="{{ login.show }}" hint-placeholder-val="{{ false }}">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  </sc-if>
+                  <sc-if value="{{ login.hide }}" hint-placeholder-val="{{ true }}">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg>
+                  </sc-if>
+                </button>
+              </div>
+
+              <sc-if value="{{ login.err }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:center;gap:6px;color:{{ danger }};font-size:13px;margin-top:-4px">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                {{ login.err }}
+              </div>
+              </sc-if>
+
+              <div style="display:flex;justify-content:flex-end;margin-top:-4px">
+                <button type="button" onClick="{{ onForgot }}" style="background:none;border:none;color:{{ c.gold }};font-size:13px;font-weight:600;cursor:pointer;padding:4px 0">Forgot password?</button>
+              </div>
+
+              <button type="submit" style-hover="filter:brightness(1.06)" style-active="transform:scale(0.97)" style="height:52px;border-radius:18px;background:{{ c.goldGrad }};border:none;color:#171205;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px;box-shadow:0 10px 26px {{ c.goldSoft }};display:flex;align-items:center;justify-content:center;transition:transform .12s,filter .15s">
+                <sc-if value="{{ login.loading }}" hint-placeholder-val="{{ false }}">
+                <div style="width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(23,18,5,0.3);border-top-color:#171205;animation:spin .7s linear infinite"></div>
+                </sc-if>
+                <sc-if value="{{ login.notLoading }}" hint-placeholder-val="{{ true }}">Log In</sc-if>
+              </button>
+            </form>
+          </div>
+
+          <div style="display:flex;justify-content:center;gap:6px;font-size:14px;color:{{ c.text2 }};padding-top:12px">
+            Don't have an account?
+            <button onClick="{{ goRegister }}" style="background:none;border:none;color:{{ c.gold }};font-weight:700;cursor:pointer;font-size:14px;padding:0">Sign Up</button>
+          </div>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ isRegister }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;padding:8px 26px 40px;box-sizing:border-box;gap:20px;animation:fadeUp .4s ease both">
+          <button onClick="{{ goLogin }}" style="background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer">
+            <svg width="12" height="18" viewBox="0 0 12 18" fill="none"><path d="M10 1L1 9l9 8" stroke="{{ c.text }}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div>
+            <div style="font-size:26px;font-weight:700;color:{{ c.text }}">Create account</div>
+            <div style="font-size:14px;color:{{ c.text2 }};margin-top:4px">Join Aureum and start playing</div>
+          </div>
+
+          <form onSubmit="{{ submitRegister }}" style="display:flex;flex-direction:column;gap:12px">
+            <input type="text" placeholder="Username" value="{{ reg.user }}" onChange="{{ onRegUser }}" style="border:1px solid {{ c.border }};background:{{ c.inputBg }};border-radius:14px;padding:0 16px;height:48px;color:{{ c.text }};font-size:15px;font-family:inherit;outline:none"/>
+            <input type="email" placeholder="Email address" value="{{ reg.email }}" onChange="{{ onRegEmail }}" style="border:1px solid {{ c.border }};background:{{ c.inputBg }};border-radius:14px;padding:0 16px;height:48px;color:{{ c.text }};font-size:15px;font-family:inherit;outline:none"/>
+            <input type="tel" placeholder="Phone number (optional)" value="{{ reg.phone }}" onChange="{{ onRegPhone }}" style="border:1px solid {{ c.border }};background:{{ c.inputBg }};border-radius:14px;padding:0 16px;height:48px;color:{{ c.text }};font-size:15px;font-family:inherit;outline:none"/>
+
+            <div style="display:flex;align-items:center;gap:10px;background:{{ c.inputBg }};border:1px solid {{ c.border }};border-radius:14px;padding:0 16px;height:48px">
+              <input type="{{ reg.pwType }}" placeholder="Password" value="{{ reg.pw }}" onChange="{{ onRegPw }}" style="border:none;background:transparent;outline:none;color:{{ c.text }};flex:1;font-size:15px;font-family:inherit"/>
+              <button type="button" onClick="{{ toggleRegPw }}" style="background:none;border:none;color:{{ c.text3 }};cursor:pointer;padding:4px">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg>
+              </button>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:6px;padding:2px 4px">
+              <sc-for list="{{ pwReqs }}" as="req" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:7px;font-size:12.5px;color:{{ req.color }}">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                {{ req.label }}
+              </div>
+              </sc-for>
+            </div>
+
+            <input type="password" placeholder="Confirm password" value="{{ reg.pw2 }}" onChange="{{ onRegPw2 }}" style="border:1px solid {{ c.border }};background:{{ c.inputBg }};border-radius:14px;padding:0 16px;height:48px;color:{{ c.text }};font-size:15px;font-family:inherit;outline:none"/>
+
+            <div onClick="{{ toggleAgree }}" style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding-top:4px">
+              <div style="width:22px;height:22px;border-radius:6px;border:1.5px solid {{ agreeBorder }};background:{{ agreeBg }};display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px">
+                <sc-if value="{{ reg.agree }}" hint-placeholder-val="{{ false }}">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#171205" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </sc-if>
+              </div>
+              <div style="font-size:13px;color:{{ c.text2 }};line-height:1.4">I agree to the Terms of Service and Privacy Policy</div>
+            </div>
+
+            <button type="submit" disabled="{{ regDisabled }}" style-hover="filter:brightness(1.06)" style-active="transform:scale(0.97)" style="height:52px;border-radius:18px;background:{{ regBtnBg }};border:none;color:{{ regBtnColor }};font-size:16px;font-weight:700;cursor:pointer;margin-top:6px;display:flex;align-items:center;justify-content:center;transition:transform .12s,filter .15s">
+              <sc-if value="{{ reg.loading }}" hint-placeholder-val="{{ false }}">
+              <div style="width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(23,18,5,0.3);border-top-color:#171205;animation:spin .7s linear infinite"></div>
+              </sc-if>
+              <sc-if value="{{ reg.notLoading }}" hint-placeholder-val="{{ true }}">Create Account</sc-if>
+            </button>
+          </form>
+
+          <div style="display:flex;justify-content:center;gap:6px;font-size:14px;color:{{ c.text2 }}">
+            Already have an account?
+            <button onClick="{{ goLogin }}" style="background:none;border:none;color:{{ c.gold }};font-weight:700;cursor:pointer;font-size:14px;padding:0">Log In</button>
+          </div>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:20px;padding:6px 20px 24px;box-sizing:border-box;animation:fadeUp .4s ease both">
+          <div style="display:flex;align-items:center;gap:12px">
+            <button onClick="{{ openDrawer }}" style="width:40px;height:40px;border-radius:12px;background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0">
+              <svg width="18" height="14" viewBox="0 0 18 14" fill="none"><path d="M1 1h16M1 7h16M1 13h16" stroke="{{ c.text }}" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div style="flex:1;font-size:16px;font-weight:800;letter-spacing:2px;color:{{ c.text }}">AUREUM</div>
+            <button onClick="{{ goWallet }}" style="display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};color:{{ c.gold }};font-size:13px;font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums">
+              {{ coinsC }}
+            </button>
+            <button onClick="{{ goProfile }}" style="width:40px;height:40px;border-radius:50%;background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;color:{{ c.text }}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};border-radius:16px;padding:12px 14px">
+            <span style="font-size:14px;font-weight:600;color:{{ c.text }}">Hi, Alex Rivera</span>
+            <button onClick="{{ goRewardsScreen }}" style="display:flex;align-items:center;gap:6px;background:{{ c.goldSoft }};border:none;color:{{ c.gold }};font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 17l-6.2 3.4 1.6-6.8L2.2 9l6.9-.7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              Rewards
+            </button>
+          </div>
+
+          <div style="display:flex;gap:10px">
+            <button onClick="{{ onDeposit }}" style-active="transform:scale(0.97)" style="flex:1;height:46px;border-radius:14px;background:{{ c.goldGrad }};border:none;color:#171205;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Deposit
+            </button>
+            <button onClick="{{ onSupport }}" style-active="transform:scale(0.97)" style="flex:1;height:46px;border-radius:14px;background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};color:{{ c.text }};font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.4 8.4 0 01-1.9 5.4c-1.6 1.9-4 3.1-6.6 3.1a8.4 8.4 0 01-3.6-.8L3 20l1-4.9a8.5 8.5 0 01-.9-3.8A8.5 8.5 0 0112 3a8.5 8.5 0 019 8.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              Support
+            </button>
+          </div>
+
+          <div style="display:flex;gap:10px">
+            <sc-for list="{{ quickActions }}" as="qa" hint-placeholder-count="4">
+            <button onClick="{{ qa.onClick }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;cursor:pointer">
+              <div style="width:52px;height:52px;border-radius:16px;background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};display:flex;align-items:center;justify-content:center;color:{{ c.gold }}">{{ qa.glyph }}</div>
+              <span style="font-size:11.5px;color:{{ c.text2 }};font-weight:600">{{ qa.label }}</span>
+            </button>
+            </sc-for>
+          </div>
+
+          <div>
+            <div style="position:relative;border-radius:20px;background:{{ c.goldGrad }};padding:18px 20px;overflow:hidden;height:88px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between">
+              <div style="position:absolute;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,0.14);top:-60px;right:-30px"></div>
+              <div style="position:relative">
+                <div style="font-size:16px;font-weight:800;color:#171205">{{ currentBanner.title }}</div>
+                <div style="font-size:12.5px;color:rgba(23,18,5,0.75);margin-top:2px">{{ currentBanner.subtitle }}</div>
+              </div>
+              <div style="position:relative;display:flex;gap:4px">
+                <button onClick="{{ prevBanner }}" style="width:28px;height:28px;border-radius:50%;background:rgba(23,18,5,0.14);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#171205">
+                  <svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M6 1L1 6l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button onClick="{{ nextBanner }}" style="width:28px;height:28px;border-radius:50%;background:rgba(23,18,5,0.14);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#171205">
+                  <svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M1 1l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:center;gap:6px;margin-top:8px">
+              <sc-for list="{{ bannerDots }}" as="d" hint-placeholder-count="2">
+              <button onClick="{{ d.onClick }}" style="width:6px;height:6px;padding:0;border-radius:50%;border:none;cursor:pointer;background:{{ d.color }}"></button>
+              </sc-for>
+            </div>
+          </div>
+
+          <button onClick="{{ onPlayNow }}" style="text-align:left;border:none;cursor:pointer;border-radius:22px;background:{{ c.goldGrad }};padding:22px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px">
+            <div style="position:absolute;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,0.15);top:-70px;right:-40px"></div>
+            <div style="position:relative;font-size:12px;font-weight:800;letter-spacing:0.8px;color:rgba(23,18,5,0.65)">READY TO PLAY?</div>
+            <div style="position:relative;font-size:24px;font-weight:800;color:#171205">Play Now</div>
+            <div style="position:relative;display:inline-flex;align-items:center;gap:6px;background:rgba(23,18,5,0.12);color:#171205;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;width:fit-content;margin-top:2px">
+              Start a round
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </button>
+
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+              <span style="font-size:17px;font-weight:700;color:{{ c.text }}">Exclusive Games</span>
+              <div style="display:flex;gap:6px">
+                <button onClick="{{ scrollGamesPrev }}" style="width:28px;height:28px;border-radius:50%;background:{{ c.surface }};border:1px solid {{ c.border }};display:flex;align-items:center;justify-content:center;cursor:pointer;color:{{ c.text }}">
+                  <svg width="6" height="10" viewBox="0 0 7 12" fill="none"><path d="M6 1L1 6l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button onClick="{{ scrollGamesNext }}" style="width:28px;height:28px;border-radius:50%;background:{{ c.surface }};border:1px solid {{ c.border }};display:flex;align-items:center;justify-content:center;cursor:pointer;color:{{ c.text }}">
+                  <svg width="6" height="10" viewBox="0 0 7 12" fill="none"><path d="M1 1l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+            <div ref="{{ carouselRef }}" style="display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 4px">
+              <sc-for list="{{ exclusiveGames }}" as="g" hint-placeholder-count="4">
+              <button onClick="{{ onPlayNow }}" style="text-align:left;border:none;cursor:pointer;flex-shrink:0;width:150px;scroll-snap-align:start;border-radius:18px;overflow:hidden;background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};padding:0">
+                <div style="height:110px;position:relative;background:repeating-linear-gradient(45deg,{{ c.surfaceHi }} 0px,{{ c.surfaceHi }} 8px,transparent 8px,transparent 16px);display:flex;align-items:center;justify-content:center">
+                  <span style="font-size:9px;color:{{ c.text3 }};font-family:ui-monospace,monospace;letter-spacing:0.5px">GAME ART</span>
+                  <div style="position:absolute;top:8px;left:-26px;transform:rotate(-45deg);background:{{ c.goldGrad }};color:#171205;font-size:9px;font-weight:800;padding:3px 30px;letter-spacing:0.4px">{{ g.ribbon }}</div>
+                </div>
+                <div style="padding:10px 12px 12px">
+                  <div style="font-size:13px;font-weight:700;color:{{ c.text }}">{{ g.name }}</div>
+                </div>
+              </button>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:6px;background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};border-radius:14px;padding:4px">
+            <sc-for list="{{ categoryTabs }}" as="t" hint-placeholder-count="2">
+            <button onClick="{{ t.onClick }}" style="flex:1;height:36px;border-radius:11px;border:none;font-size:13px;font-weight:700;cursor:pointer;background:{{ t.bg }};color:{{ t.color }}">{{ t.label }}</button>
+            </sc-for>
+          </div>
+
+          <div style="background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.borderHi }};border-radius:20px;padding:16px;box-shadow:{{ c.shadow }}">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="color:{{ c.gold }}"><path d="M8 21h8M12 17v4M6 3h12v4a6 6 0 01-12 0V3ZM6 5H3v2a3 3 0 003 3M18 5h3v2a3 3 0 01-3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span style="font-size:14px;font-weight:700;letter-spacing:0.3px;color:{{ c.text }}">Today's Top Winners</span>
+            </div>
+            <div style="display:flex;flex-direction:column">
+              <sc-for list="{{ topWinners }}" as="w" hint-placeholder-count="5">
+              <div style="display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid {{ w.sep }}">
+                <span style="width:22px;font-size:13px;font-weight:800;color:{{ w.rankColor }};flex-shrink:0">{{ w.rankLabel }}</span>
+                <div style="width:30px;height:30px;border-radius:50%;background:{{ c.surfaceHi }};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:{{ c.text }};flex-shrink:0">{{ w.initial }}</div>
+                <div style="flex:1;font-size:13.5px;font-weight:600;color:{{ c.text }}">{{ w.name }}</div>
+                <div style="font-size:13.5px;font-weight:700;color:{{ success }};font-variant-numeric:tabular-nums">{{ w.amountLabel }}</div>
+              </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:10px">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" style="color:{{ c.gold }}"><path d="M13 2L3 14h7l-1 8 11-14h-7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <span style="font-size:12px;font-weight:700;letter-spacing:0.6px;color:{{ c.text2 }}">LIVE WINNERS FEED</span>
+            </div>
+            <div style="display:flex;gap:10px;overflow-x:auto;margin:0 -20px;padding:0 20px 4px">
+              <sc-for list="{{ liveFeed }}" as="f" hint-placeholder-count="4">
+              <div style="flex-shrink:0;width:190px;display:flex;align-items:center;gap:10px;background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};border-radius:14px;padding:10px 12px">
+                <div style="width:30px;height:30px;border-radius:50%;background:{{ c.surfaceHi }};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:{{ c.text }};flex-shrink:0">{{ f.initial }}</div>
+                <div style="min-width:0">
+                  <div style="font-size:12.5px;font-weight:700;color:{{ c.text }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ f.name }}</div>
+                  <div style="font-size:11.5px;color:{{ success }};font-weight:600;white-space:nowrap">won {{ f.amountLabel }} in {{ f.game }}</div>
+                  <div style="font-size:10px;color:{{ c.text3 }};margin-top:1px">{{ f.timeAgo }}</div>
+                </div>
+              </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};border-radius:20px;padding:20px">
+            <div style="font-size:17px;font-weight:800;color:{{ c.text }};line-height:1.35;margin-bottom:10px">Why Aureum is India's Trusted Gaming Destination</div>
+            <div style="font-size:13.5px;color:{{ c.text2 }};line-height:1.6">Since 2019, Aureum has become a name familiar to every Indian player. Whether you enjoy traditional games or modern reels, we've built a platform designed for fast payouts, fair play, and a premium experience you can trust.</div>
+          </div>
+
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+              <span style="font-size:17px;font-weight:700;color:{{ c.text }}">Recent Results</span>
+              <button onClick="{{ goResults }}" style="background:none;border:none;color:{{ c.gold }};font-size:13px;font-weight:600;cursor:pointer">See all</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <sc-for list="{{ recentResults }}" as="r" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:12px;background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};border-radius:14px;padding:10px 14px">
+                <div style="width:34px;height:34px;border-radius:10px;background:{{ r.softBg }};color:{{ r.color }};display:flex;align-items:center;justify-content:center;flex-shrink:0">{{ r.iconGlyph }}</div>
+                <div style="flex:1">
+                  <div style="font-size:13.5px;font-weight:600;color:{{ c.text }}">{{ r.game }}</div>
+                  <div style="font-size:11.5px;color:{{ c.text3 }}">{{ r.date }}</div>
+                </div>
+                <div style="font-size:14px;font-weight:700;color:{{ r.color }};font-variant-numeric:tabular-nums">{{ r.amountLabel }}</div>
+              </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ isKolkataFF }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:18px;padding:6px 20px 24px;box-sizing:border-box;animation:fadeUp .4s ease both">
+          <div style="display:flex;align-items:center;gap:12px">
+            <button onClick="{{ openDrawer }}" style="width:40px;height:40px;border-radius:12px;background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0">
+              <svg width="18" height="14" viewBox="0 0 18 14" fill="none"><path d="M1 1h16M1 7h16M1 13h16" stroke="{{ c.text }}" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div style="flex:1;font-size:16px;font-weight:800;letter-spacing:2px;color:{{ c.text }}">KOLKATA FF</div>
+            <button onClick="{{ goWallet }}" style="display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};color:{{ c.gold }};font-size:13px;font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums">
+              {{ coinsC }}
+            </button>
+            <button onClick="{{ goProfile }}" style="width:40px;height:40px;border-radius:50%;background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;color:{{ c.text }}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+
+          <button onClick="{{ kffResultsTab.onClick }}" style="width:100%;display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:20px;border:1px solid {{ c.borderHi }};background:linear-gradient(135deg, {{ c.surfaceHi }}, {{ c.surface }});backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:{{ c.shadow }};cursor:pointer">
+            <div style="width:42px;height:42px;border-radius:13px;background:{{ c.goldGrad }};display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 16px {{ c.goldSoft }}">
+              <span style="font-size:19px">{{ kffResultsTab.glyph }}</span>
+            </div>
+            <span style="font-size:16px;font-weight:800;color:{{ c.text }}">{{ kffResultsTab.label }}</span>
+          </button>
+
+          <div style="display:flex;gap:10px;overflow-x:auto;margin:0 -20px;padding:0 20px 4px">
+            <sc-for list="{{ kffSecondaryTabs }}" as="t" hint-placeholder-count="4">
+            <button onClick="{{ t.onClick }}" style="flex-shrink:0;width:78px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:14px;border:1.5px solid {{ t.border }};background:{{ t.bg }};cursor:pointer">
+              <span style="font-size:18px">{{ t.glyph }}</span>
+              <span style="font-size:11px;font-weight:700;color:{{ t.color }};text-align:center">{{ t.label }}</span>
+            </button>
+            </sc-for>
+          </div>
+
+          <sc-if value="{{ kffIsResults }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:18px">
+            <div style="text-align:center">
+              <div style="font-size:18px;font-weight:800;color:{{ c.text }}">Kolkata Fatafat Live Result</div>
+              <div style="font-size:12.5px;font-style:italic;color:{{ c.text2 }};margin-top:4px">Today's Results: 19 August 2026</div>
+              <div style="margin-top:12px;display:inline-flex;align-items:center;gap:6px;background:{{ success }};color:#0A0A0A;font-size:12.5px;font-weight:800;padding:8px 18px;border-radius:999px">
+                <div style="width:6px;height:6px;border-radius:50%;background:#0A0A0A"></div>
+                TIPS
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:rgba(220,60,60,0.12);border:1px solid rgba(220,60,60,0.35);border-radius:14px;padding:12px 14px">
+              <div style="display:flex;align-items:center;gap:5px;color:{{ danger }};font-size:12.5px;font-weight:800">
+                <div style="width:6px;height:6px;border-radius:50%;background:{{ danger }};animation:glowPulse 1.4s ease-in-out infinite"></div>
+                {{ kffLive.badge }}
+              </div>
+              <span style="font-size:13px;font-weight:700;color:{{ c.text }}">{{ kffLive.name }}</span>
+              <span style="font-size:12.5px;color:{{ c.text2 }}">{{ kffLive.time }}</span>
+              <span style="font-size:12.5px;font-weight:700;color:{{ c.gold }}">{{ kffLive.status }}</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <sc-for list="{{ kffBazis }}" as="b" hint-placeholder-count="4">
+              <div style="border:1.5px solid {{ success }};border-radius:16px;padding:14px">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+                  <span style="font-size:14.5px;font-weight:700;color:{{ c.text }}">{{ b.name }}</span>
+                  <span style="font-size:11.5px;font-weight:700;color:{{ success }}">{{ b.time }}</span>
+                </div>
+                <div style="text-align:center">
+                  <div style="font-size:11.5px;color:{{ c.text2 }}">Patti</div>
+                  <div style="font-size:26px;font-weight:800;color:{{ c.gold }};margin:2px 0 8px;font-variant-numeric:tabular-nums">{{ b.patti }}</div>
+                  <div style="font-size:11.5px;color:{{ c.text2 }}">Single</div>
+                  <div style="font-size:26px;font-weight:800;color:{{ c.text }};margin-top:2px;font-variant-numeric:tabular-nums">{{ b.single }}</div>
+                </div>
+              </div>
+              </sc-for>
+            </div>
+          </div>
+          </sc-if>
+
+          <sc-if value="{{ kffIsSingle }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="font-size:16px;font-weight:800;color:{{ c.text }};text-align:center">Today's Single Digit Results</div>
+            <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px">
+              <sc-for list="{{ kffDigits }}" as="d" hint-placeholder-count="10">
+              <div style="aspect-ratio:1;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;border:1.5px solid {{ d.border }};background:{{ d.bg }};color:{{ d.color }}">{{ d.value }}</div>
+              </sc-for>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <sc-for list="{{ kffBazis }}" as="b" hint-placeholder-count="4">
+              <div style="display:flex;align-items:center;gap:12px;border:1px solid {{ c.border }};background:{{ c.surface }};border-radius:14px;padding:12px 14px">
+                <span style="flex:1;font-size:13.5px;font-weight:600;color:{{ c.text }}">{{ b.name }}</span>
+                <span style="font-size:12px;color:{{ c.text2 }}">{{ b.time }}</span>
+                <span style="font-size:20px;font-weight:800;color:{{ c.gold }};font-variant-numeric:tabular-nums">{{ b.single }}</span>
+              </div>
+              </sc-for>
+            </div>
+          </div>
+          </sc-if>
+
+          <sc-if value="{{ kffIsPatti }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="font-size:16px;font-weight:800;color:{{ c.text }};text-align:center">Today's Patti Results</div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <sc-for list="{{ kffBazis }}" as="b" hint-placeholder-count="4">
+              <div style="display:flex;align-items:center;gap:14px;border:1.5px solid {{ success }};border-radius:16px;padding:14px 16px">
+                <div style="flex:1">
+                  <div style="font-size:14.5px;font-weight:700;color:{{ c.text }}">{{ b.name }}</div>
+                  <div style="font-size:11.5px;color:{{ success }};font-weight:700;margin-top:2px">{{ b.time }}</div>
+                </div>
+                <div style="font-size:30px;font-weight:800;color:{{ c.gold }};font-variant-numeric:tabular-nums;letter-spacing:2px">{{ b.patti }}</div>
+              </div>
+              </sc-for>
+            </div>
+          </div>
+          </sc-if>
+
+          <sc-if value="{{ kffIsChart }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="font-size:16px;font-weight:800;color:{{ c.text }};text-align:center">FF Chart &mdash; Last 5 Days</div>
+            <div style="border:1px solid {{ c.border }};border-radius:16px;overflow:hidden">
+              <div style="display:grid;grid-template-columns:1.1fr repeat(4,1fr);background:{{ c.surfaceHi }};padding:10px 8px">
+                <span style="font-size:10.5px;font-weight:700;color:{{ c.text2 }}">DATE</span>
+                <sc-for list="{{ kffBazis }}" as="b" hint-placeholder-count="4">
+                <span style="font-size:10.5px;font-weight:700;color:{{ c.text2 }};text-align:center">{{ b.short }}</span>
+                </sc-for>
+              </div>
+              <sc-for list="{{ kffChartRows }}" as="row" hint-placeholder-count="5">
+              <div style="display:grid;grid-template-columns:1.1fr repeat(4,1fr);padding:10px 8px;border-top:1px solid {{ c.border }}">
+                <span style="font-size:11.5px;font-weight:600;color:{{ c.text }}">{{ row.date }}</span>
+                <sc-for list="{{ row.values }}" as="v" hint-placeholder-count="4">
+                <span style="font-size:13px;font-weight:800;color:{{ c.gold }};text-align:center;font-variant-numeric:tabular-nums">{{ v }}</span>
+                </sc-for>
+              </div>
+              </sc-for>
+            </div>
+          </div>
+          </sc-if>
+
+          <sc-if value="{{ kffIsHistory }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="font-size:16px;font-weight:800;color:{{ c.text }};text-align:center">FF History</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <sc-for list="{{ kffHistoryRows }}" as="h" hint-placeholder-count="6">
+              <div style="display:flex;align-items:center;gap:12px;border:1px solid {{ c.border }};background:{{ c.surface }};border-radius:14px;padding:12px 14px">
+                <div style="flex:1">
+                  <div style="font-size:13.5px;font-weight:700;color:{{ c.text }}">{{ h.date }}</div>
+                  <div style="font-size:11px;color:{{ c.text3 }};margin-top:2px">Final Result</div>
+                </div>
+                <span style="font-size:18px;font-weight:800;color:{{ c.text }};font-variant-numeric:tabular-nums">{{ h.final }}</span>
+              </div>
+              </sc-for>
+            </div>
+          </div>
+          </sc-if>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ isGames }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:20px;padding:6px 20px 24px;box-sizing:border-box;animation:fadeUp .4s ease both">
+          <div style="font-size:26px;font-weight:700;color:{{ c.text }}">Games</div>
+
+          <button onClick="{{ onPlayNow }}" style="text-align:left;border:1px solid {{ c.borderHi }};cursor:pointer;border-radius:20px;overflow:hidden;background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);padding:0">
+            <div style="height:140px;position:relative;background:repeating-linear-gradient(45deg,{{ c.surfaceHi }} 0px,{{ c.surfaceHi }} 8px,transparent 8px,transparent 16px);display:flex;align-items:center;justify-content:center">
+              <span style="font-size:10px;color:{{ c.text3 }};font-family:ui-monospace,monospace;letter-spacing:0.5px">FEATURED GAME ART</span>
+              <div style="position:absolute;top:10px;left:10px;background:{{ c.goldGrad }};color:#171205;font-size:10px;font-weight:800;padding:4px 10px;border-radius:999px">Featured</div>
+            </div>
+            <div style="padding:14px 16px;display:flex;align-items:center;justify-content:space-between">
+              <div>
+                <div style="font-size:16px;font-weight:700;color:{{ c.text }}">{{ featuredGame.name }}</div>
+                <div style="font-size:12px;color:{{ c.text2 }};margin-top:2px">Tap to play</div>
+              </div>
+              <div style="background:{{ c.goldGrad }};color:#171205;font-size:12.5px;font-weight:700;padding:9px 16px;border-radius:999px">Play</div>
+            </div>
+          </button>
+
+          <div>
+            <div style="font-size:15.5px;font-weight:700;color:{{ c.text }};margin-bottom:10px">All Games</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <sc-for list="{{ games }}" as="g" hint-placeholder-count="4">
+              <button onClick="{{ onPlayNow }}" style="text-align:left;border:1px solid {{ c.border }};cursor:pointer;border-radius:18px;overflow:hidden;background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);padding:0">
+                <div style="height:92px;position:relative;background:repeating-linear-gradient(45deg,{{ c.surfaceHi }} 0px,{{ c.surfaceHi }} 8px,transparent 8px,transparent 16px);display:flex;align-items:center;justify-content:center">
+                  <span style="font-size:9.5px;color:{{ c.text3 }};font-family:ui-monospace,monospace;letter-spacing:0.5px">GAME ART</span>
+                  <sc-if value="{{ g.tag }}" hint-placeholder-val="{{ false }}">
+                  <div style="position:absolute;top:8px;left:8px;background:{{ c.goldGrad }};color:#171205;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px">{{ g.tag }}</div>
+                  </sc-if>
+                </div>
+                <div style="padding:10px 12px 12px">
+                  <div style="font-size:13.5px;font-weight:700;color:{{ c.text }}">{{ g.name }}</div>
+                </div>
+              </button>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:20px;padding:6px 20px 24px;box-sizing:border-box;animation:fadeUp .4s ease both">
+          <div style="font-size:26px;font-weight:700;color:{{ c.text }}">Profile</div>
+
+          <div style="border-radius:24px;background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.borderHi }};padding:22px;position:relative;overflow:hidden;box-shadow:{{ c.shadow }}">
+            <div style="position:absolute;inset:0;background:radial-gradient(circle at 0% 0%, {{ c.goldSoft }}, transparent 55%)"></div>
+            <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:10px">
+              <div style="width:76px;height:76px;border-radius:50%;background:{{ c.goldGrad }};display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#171205;box-shadow:0 6px 18px {{ c.goldSoft }}">AR</div>
+              <div style="font-size:19px;font-weight:700;color:{{ c.text }}">Alex Rivera</div>
+              <div style="font-size:12.5px;color:{{ c.text3 }};font-family:ui-monospace,monospace">ID #AUR-7734-KX</div>
+              <div style="margin-top:4px;background:{{ c.goldSoft }};color:{{ c.gold }};font-size:12px;font-weight:700;padding:6px 14px;border-radius:999px">Gold Tier Member</div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <sc-for list="{{ statTiles }}" as="s" hint-placeholder-count="4">
+            <div style="background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};border-radius:16px;padding:14px">
+              <div style="font-size:19px;font-weight:800;color:{{ c.text }};font-variant-numeric:tabular-nums">{{ s.value }}</div>
+              <div style="font-size:12px;color:{{ c.text2 }};margin-top:2px">{{ s.label }}</div>
+            </div>
+            </sc-for>
+          </div>
+
+          <div>
+            <div style="font-size:12.5px;font-weight:700;color:{{ c.text2 }};letter-spacing:0.6px;padding:0 4px 8px">ACCOUNT</div>
+            <div style="background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};border-radius:20px;overflow:hidden">
+              <sc-for list="{{ accountRows }}" as="row" hint-placeholder-count="3">
+              <div onClick="{{ row.onClick }}" style="display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;border-bottom:1px solid {{ row.sep }}">
+                <div style="color:{{ c.gold }}">{{ row.glyph }}</div>
+                <div style="flex:1;font-size:14.5px;font-weight:600;color:{{ c.text }}">{{ row.label }}</div>
+                <sc-if value="{{ row.detail }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;color:{{ c.text2 }};margin-right:2px">{{ row.detail }}</span></sc-if>
+                <svg width="7" height="12" viewBox="0 0 7 12" fill="none" style="color:{{ c.text3 }}"><path d="M1 1l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <button onClick="{{ logout }}" style="display:flex;align-items:center;justify-content:center;gap:8px;background:none;border:1px solid {{ dangerSoft }};border-radius:16px;height:48px;color:{{ danger }};font-size:14.5px;font-weight:700;cursor:pointer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Log Out
+          </button>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ isResults }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px;padding:6px 20px 24px;box-sizing:border-box;animation:fadeUp .4s ease both">
+          <div style="font-size:26px;font-weight:700;color:{{ c.text }}">Results</div>
+          <div style="display:flex;gap:6px;background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};border-radius:14px;padding:4px">
+            <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+            <button onClick="{{ f.onClick }}" style="flex:1;height:34px;border-radius:11px;border:none;font-size:12.5px;font-weight:700;cursor:pointer;background:{{ f.bg }};color:{{ f.color }}">{{ f.label }}</button>
+            </sc-for>
+          </div>
+
+          <sc-if value="{{ hasResults }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ filteredResults }}" as="r" hint-placeholder-count="4">
+            <div style="display:flex;align-items:center;gap:12px;background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};border-left:3px solid {{ r.accent }};border-radius:14px;padding:12px 14px">
+              <div style="width:38px;height:38px;border-radius:11px;background:{{ r.softBg }};color:{{ r.color }};display:flex;align-items:center;justify-content:center;flex-shrink:0">{{ r.iconGlyph }}</div>
+              <div style="flex:1">
+                <div style="font-size:14px;font-weight:600;color:{{ c.text }}">{{ r.game }}</div>
+                <div style="font-size:11.5px;color:{{ c.text3 }};margin-top:2px">{{ r.date }}</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-size:15px;font-weight:700;color:{{ r.color }};font-variant-numeric:tabular-nums">{{ r.amountLabel }}</div>
+                <div style="font-size:10.5px;font-weight:700;color:{{ r.color }};margin-top:3px;text-transform:uppercase;letter-spacing:0.4px">{{ r.status }}</div>
+              </div>
+            </div>
+            </sc-for>
+          </div>
+          </sc-if>
+          <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:60px 20px;color:{{ c.text3 }}">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M9 10h.01M15 10h.01M8 15c1.2-1.2 2.6-1.8 4-1.8s2.8.6 4 1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span style="font-size:13.5px">No results in this filter</span>
+          </div>
+          </sc-if>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ isWallet }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:18px;padding:6px 20px 24px;box-sizing:border-box;animation:fadeUp .4s ease both">
+          <div style="font-size:26px;font-weight:700;color:{{ c.text }}">Wallet</div>
+
+          <div style="border-radius:24px;background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.borderHi }};padding:20px;position:relative;overflow:hidden;box-shadow:{{ c.shadow }}">
+            <div style="position:absolute;inset:0;background:radial-gradient(circle at 100% 0%, {{ c.goldSoft }}, transparent 60%)"></div>
+            <div style="position:relative">
+              <div style="font-size:12.5px;color:{{ c.text2 }};letter-spacing:0.5px">COIN BALANCE</div>
+              <div style="display:flex;align-items:baseline;gap:8px;margin-top:4px">
+                <span style="font-size:36px;font-weight:800;color:{{ c.text }};font-variant-numeric:tabular-nums">{{ coinsC }}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;margin-top:10px">
+                <div style="color:{{ c.text2 }};font-size:12.5px;font-weight:600">&#8776; {{ cashSmall }} cash value</div>
+                <div style="display:flex;align-items:center;gap:5px;color:{{ success }};font-size:12.5px;font-weight:700">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  +$128.40 today
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px">
+            <button onClick="{{ onDeposit }}" style-active="transform:scale(0.97)" style="flex:1;height:50px;border-radius:16px;background:{{ c.goldGrad }};border:none;color:#171205;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+              Deposit
+            </button>
+            <button onClick="{{ onWithdraw }}" style-active="transform:scale(0.97)" style="flex:1;height:50px;border-radius:16px;background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};color:{{ c.text }};font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Withdraw
+            </button>
+          </div>
+
+          <div>
+            <div style="font-size:15.5px;font-weight:700;color:{{ c.text }};margin-bottom:10px">Transaction History</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <sc-for list="{{ transactions }}" as="t" hint-placeholder-count="5">
+              <div onClick="{{ t.onClick }}" style="display:flex;align-items:center;gap:12px;background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};border-radius:14px;padding:11px 14px;cursor:pointer">
+                <div style="width:36px;height:36px;border-radius:11px;background:{{ t.softBg }};color:{{ t.color }};display:flex;align-items:center;justify-content:center;flex-shrink:0">{{ t.iconGlyph }}</div>
+                <div style="flex:1">
+                  <div style="font-size:13.5px;font-weight:600;color:{{ c.text }}">{{ t.label }}</div>
+                  <div style="font-size:11.5px;color:{{ c.text3 }};margin-top:2px">{{ t.date }}</div>
+                </div>
+                <div style="text-align:right">
+                  <div style="font-size:14px;font-weight:700;color:{{ t.color }};font-variant-numeric:tabular-nums">{{ t.amountLabel }}</div>
+                  <div style="font-size:10px;font-weight:700;color:{{ t.statusColor }};margin-top:3px;text-transform:uppercase;letter-spacing:0.3px">{{ t.status }}</div>
+                </div>
+              </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ isRewards }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:20px;padding:6px 20px 24px;box-sizing:border-box;animation:fadeUp .4s ease both">
+          <div>
+            <div style="font-size:26px;font-weight:700;color:{{ c.text }}">Daily Rewards</div>
+            <div style="font-size:13.5px;color:{{ c.text2 }};margin-top:4px">Come back every day to earn free bonuses</div>
+          </div>
+
+          <div style="display:flex;gap:10px;background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};border-radius:14px;padding:8px">
+            <div style="flex:1;text-align:center;padding:10px;border-radius:11px;background:{{ c.goldSoft }};color:{{ c.gold }};font-size:13px;font-weight:700">Login Streak</div>
+            <div style="flex:1;text-align:center;padding:10px;border-radius:11px;color:{{ c.text2 }};font-size:13px;font-weight:700">Free Spin</div>
+          </div>
+
+          <div style="background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.borderHi }};border-radius:22px;padding:20px;box-shadow:{{ c.shadow }}">
+            <div style="font-size:15.5px;font-weight:700;color:{{ c.text }}">Login Streak</div>
+            <div style="font-size:12.5px;color:{{ c.text2 }};margin-top:2px;margin-bottom:16px">Claim daily &mdash; miss a day and streak resets</div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+              <sc-for list="{{ rewardSchedule }}" as="rw" hint-placeholder-count="7">
+              <div style="border-radius:12px;background:{{ rw.bg }};border:1px solid {{ rw.border }};padding:10px 6px;text-align:center">
+                <div style="font-size:10px;font-weight:700;color:{{ rw.color }};opacity:0.75">D{{ rw.day }}</div>
+                <div style="font-size:15px;font-weight:800;color:{{ rw.color }};margin-top:2px">&#8377;{{ rw.amount }}</div>
+              </div>
+              </sc-for>
+            </div>
+            <div style="display:flex;justify-content:center;gap:14px;margin-top:12px">
+              <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:{{ c.text2 }}"><div style="width:7px;height:7px;border-radius:50%;background:{{ success }}"></div>Claimed</div>
+              <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:{{ c.text2 }}"><div style="width:7px;height:7px;border-radius:50%;background:{{ c.gold }}"></div>Today</div>
+              <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:{{ c.text2 }}"><div style="width:7px;height:7px;border-radius:50%;background:{{ c.text3 }}"></div>Upcoming</div>
+            </div>
+
+            <div style="display:flex;background:{{ c.inputBg }};border-radius:14px;margin-top:18px;padding:14px">
+              <div style="flex:1;text-align:center;border-right:1px solid {{ c.border }}">
+                <div style="font-size:11.5px;color:{{ c.text2 }}">Today's Bonus</div>
+                <div style="font-size:17px;font-weight:800;color:{{ c.text }};margin-top:3px">&#8377;{{ todayBonus }}</div>
+              </div>
+              <div style="flex:1;text-align:center">
+                <div style="font-size:11.5px;color:{{ c.text2 }}">Streak Day</div>
+                <div style="font-size:17px;font-weight:800;color:{{ c.text }};margin-top:3px">{{ streakDay }} / 7</div>
+              </div>
+            </div>
+
+            <button onClick="{{ claimDaily }}" style-active="transform:scale(0.97)" style="width:100%;height:52px;border-radius:16px;background:{{ claimBtnBg }};border:none;color:{{ claimBtnColor }};font-size:15.5px;font-weight:700;cursor:pointer;margin-top:16px">{{ claimBtnLabel }}</button>
+          </div>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:18px;padding:6px 20px 40px;box-sizing:border-box;animation:fadeUp .4s ease both">
+          <div style="display:flex;align-items:center;gap:12px">
+            <button onClick="{{ goProfile }}" style="background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer">
+              <svg width="12" height="18" viewBox="0 0 12 18" fill="none"><path d="M10 1L1 9l9 8" stroke="{{ c.text }}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span style="font-size:20px;font-weight:700;color:{{ c.text }}">Settings</span>
+          </div>
+
+          <div>
+            <div style="font-size:12px;font-weight:700;color:{{ c.text2 }};letter-spacing:0.6px;padding:0 4px 8px">APPEARANCE</div>
+            <div style="background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};border-radius:18px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between">
+              <span style="font-size:14.5px;font-weight:600;color:{{ c.text }}">Theme</span>
+              <div style="display:flex;gap:4px;background:{{ c.inputBg }};border-radius:11px;padding:3px">
+                <button onClick="{{ setDark }}" style="border:none;border-radius:8px;padding:6px 14px;font-size:12.5px;font-weight:700;cursor:pointer;background:{{ darkBg }};color:{{ darkColor }}">Dark</button>
+                <button onClick="{{ setLight }}" style="border:none;border-radius:8px;padding:6px 14px;font-size:12.5px;font-weight:700;cursor:pointer;background:{{ lightBg }};color:{{ lightColor }}">Light</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:12px;font-weight:700;color:{{ c.text2 }};letter-spacing:0.6px;padding:0 4px 8px">ACCOUNT</div>
+            <div style="background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};border-radius:18px;overflow:hidden">
+              <sc-for list="{{ accountSettingsRows }}" as="row" hint-placeholder-count="2">
+              <div onClick="{{ row.onClick }}" style="display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;border-bottom:1px solid {{ row.sep }}">
+                <div style="flex:1;font-size:14.5px;font-weight:600;color:{{ c.text }}">{{ row.label }}</div>
+                <svg width="7" height="12" viewBox="0 0 7 12" fill="none" style="color:{{ c.text3 }}"><path d="M1 1l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:12px;font-weight:700;color:{{ c.text2 }};letter-spacing:0.6px;padding:0 4px 8px">NOTIFICATIONS</div>
+            <div style="background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};border-radius:18px;overflow:hidden">
+              <sc-for list="{{ notifRows }}" as="row" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid {{ row.sep }}">
+                <div style="flex:1;font-size:14.5px;font-weight:600;color:{{ c.text }}">{{ row.label }}</div>
+                <div onClick="{{ row.onClick }}" style="width:46px;height:27px;border-radius:14px;position:relative;cursor:pointer;background:{{ row.trackBg }};transition:background .18s">
+                  <div style="position:absolute;top:2px;left:{{ row.thumbLeft }};width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.3);transition:left .18s"></div>
+                </div>
+              </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:12px;font-weight:700;color:{{ c.text2 }};letter-spacing:0.6px;padding:0 4px 8px">SECURITY</div>
+            <div style="background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};border-radius:18px;overflow:hidden">
+              <sc-for list="{{ securityRows }}" as="row" hint-placeholder-count="2">
+              <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid {{ row.sep }}">
+                <div style="flex:1">
+                  <div style="font-size:14.5px;font-weight:600;color:{{ c.text }}">{{ row.label }}</div>
+                  <div style="font-size:11.5px;color:{{ c.text3 }};margin-top:2px">{{ row.detail }}</div>
+                </div>
+                <div onClick="{{ row.onClick }}" style="width:46px;height:27px;border-radius:14px;position:relative;cursor:pointer;background:{{ row.trackBg }};transition:background .18s">
+                  <div style="position:absolute;top:2px;left:{{ row.thumbLeft }};width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.3);transition:left .18s"></div>
+                </div>
+              </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:12px;font-weight:700;color:{{ c.text2 }};letter-spacing:0.6px;padding:0 4px 8px">MORE</div>
+            <div style="background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};border-radius:18px;overflow:hidden">
+              <sc-for list="{{ moreRows }}" as="row" hint-placeholder-count="4">
+              <div onClick="{{ row.onClick }}" style="display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;border-bottom:1px solid {{ row.sep }}">
+                <div style="flex:1;font-size:14.5px;font-weight:600;color:{{ c.text }}">{{ row.label }}</div>
+                <sc-if value="{{ row.detail }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;color:{{ c.text2 }};margin-right:2px">{{ row.detail }}</span></sc-if>
+                <svg width="7" height="12" viewBox="0 0 7 12" fill="none" style="color:{{ c.text3 }}"><path d="M1 1l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <button onClick="{{ logout }}" style="display:flex;align-items:center;justify-content:center;gap:8px;background:none;border:1px solid {{ dangerSoft }};border-radius:16px;height:48px;color:{{ danger }};font-size:14.5px;font-weight:700;cursor:pointer;margin-top:6px">Log Out</button>
+        </div>
+        </sc-if>
+
+      </div>
+
+      <sc-if value="{{ showNav }}" hint-placeholder-val="{{ false }}">
+      <div style="flex-shrink:0;display:flex;align-items:center;justify-content:space-around;margin:0 14px calc(env(safe-area-inset-bottom,14px) + 10px);padding:10px 12px;background:{{ c.navBg }};backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid {{ c.borderHi }};border-radius:24px;box-shadow:{{ c.shadow }}">
+        <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="4">
+        <button onClick="{{ item.onClick }}" style="background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 14px;cursor:pointer;color:{{ item.color }}">
+          <sc-if value="{{ item.isHome }}" hint-placeholder-val="{{ false }}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 11.5L12 4l8 7.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9a1 1 0 001 1h10a1 1 0 001-1v-9" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></sc-if>
+          <sc-if value="{{ item.isGames }}" hint-placeholder-val="{{ false }}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" stroke-width="2.1"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="9" r="1.3" fill="currentColor"/><circle cx="9" cy="15" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/></svg></sc-if>
+          <sc-if value="{{ item.isWallet }}" hint-placeholder-val="{{ false }}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="2.1"/><path d="M3 10h18M15 14.5h3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></sc-if>
+          <sc-if value="{{ item.isResults }}" hint-placeholder-val="{{ false }}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 20V11M12 20V4M20 20v-7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></sc-if>
+          <sc-if value="{{ item.isProfile }}" hint-placeholder-val="{{ false }}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2.1"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></sc-if>
+          <span style="font-size:10.5px;font-weight:700">{{ item.label }}</span>
+        </button>
+        </sc-for>
+      </div>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;z-index:90;background:rgba(0,0,0,0.5);animation:fadeUp .2s ease both" onClick="{{ closeDrawer }}">
+      <div onClick="{{ stop }}" style="position:absolute;top:0;left:0;bottom:0;width:78%;max-width:300px;background:{{ c.bg }};border-right:1px solid {{ c.borderHi }};box-shadow:20px 0 50px rgba(0,0,0,0.4);overflow-y:auto;box-sizing:border-box;padding:calc(env(safe-area-inset-top,20px) + 24px) 18px 24px;animation:fadeUp .25s ease both">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:22px">
+          <div style="width:40px;height:40px;border-radius:12px;background:{{ c.goldGrad }};display:flex;align-items:center;justify-content:center;font-weight:800;color:#171205">A</div>
+          <div style="font-size:16px;font-weight:800;letter-spacing:1.5px;color:{{ c.text }}">AUREUM</div>
+        </div>
+
+        <div style="font-size:11.5px;font-weight:700;color:{{ c.text3 }};letter-spacing:0.6px;padding:0 4px 8px">QUICK LINKS</div>
+        <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:18px">
+          <sc-for list="{{ quickLinks }}" as="ql" hint-placeholder-count="2">
+          <div onClick="{{ ql.onClick }}" style="padding:12px 12px;border-radius:12px;font-size:14px;font-weight:600;color:{{ c.text }};cursor:pointer">{{ ql.label }}</div>
+          </sc-for>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <sc-for list="{{ drawerGroups }}" as="grp" hint-placeholder-count="3">
+          <div style="border-radius:14px;overflow:hidden;background:{{ grp.headerBg }}">
+            <div onClick="{{ grp.onToggle }}" style="display:flex;align-items:center;gap:8px;padding:13px 14px;cursor:pointer">
+              <span style="font-size:15px">{{ grp.emoji }}</span>
+              <span style="flex:1;font-size:14px;font-weight:700;color:{{ grp.titleColor }}">{{ grp.title }}</span>
+              <span style="color:{{ grp.titleColor }};transform:{{ grp.chevronRotate }};transition:transform .15s">
+                <svg width="12" height="7" viewBox="0 0 12 7" fill="none"><path d="M1 6l5-5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <sc-if value="{{ grp.open }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;padding:2px 0 8px">
+              <sc-for list="{{ grp.items }}" as="it" hint-placeholder-count="4">
+              <div onClick="{{ it.onClick }}" style="padding:10px 14px 10px 38px;font-size:13.5px;font-weight:500;color:{{ c.text2 }};cursor:pointer">{{ it.label }}</div>
+              </sc-for>
+            </div>
+            </sc-if>
+          </div>
+          </sc-for>
+        </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:20px;right:20px;bottom:{{ toastBottom }}px;z-index:80;display:flex;align-items:center;gap:10px;background:{{ toastBg }};border:1px solid {{ c.borderHi }};border-radius:16px;padding:13px 16px;box-shadow:0 12px 28px rgba(0,0,0,0.35);animation:fadeUp .25s ease both;backdrop-filter:blur(16px)">
+      <div style="width:8px;height:8px;border-radius:50%;background:{{ toastDot }};flex-shrink:0"></div>
+      <span style="font-size:13.5px;font-weight:600;color:{{ c.text }}">{{ toast.text }}</span>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ sheet }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;z-index:90;background:rgba(0,0,0,0.5);animation:fadeUp .2s ease both" onClick="{{ closeSheet }}">
+      <div onClick="{{ stop }}" style="position:absolute;left:0;right:0;bottom:0;background:{{ c.bg }};border-top-left-radius:28px;border-top-right-radius:28px;padding:14px 22px calc(env(safe-area-inset-bottom,24px) + 20px);box-sizing:border-box;animation:sheetUp .28s cubic-bezier(.32,.72,0,1) both;box-shadow:0 -20px 50px rgba(0,0,0,0.4)">
+        <div style="width:36px;height:4px;border-radius:2px;background:{{ c.border }};margin:0 auto 18px"></div>
+        <div style="font-size:18px;font-weight:700;color:{{ c.text }};margin-bottom:16px">Transaction Details</div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between"><span style="color:{{ c.text2 }};font-size:13.5px">Type</span><span style="color:{{ c.text }};font-size:13.5px;font-weight:600">{{ sheet.label }}</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:{{ c.text2 }};font-size:13.5px">Amount</span><span style="color:{{ sheet.color }};font-size:20px;font-weight:800;font-variant-numeric:tabular-nums">{{ sheet.amountLabel }}</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:{{ c.text2 }};font-size:13.5px">Date</span><span style="color:{{ c.text }};font-size:13.5px;font-weight:600">{{ sheet.date }}</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:{{ c.text2 }};font-size:13.5px">Status</span><span style="color:{{ sheet.statusColor }};font-size:13.5px;font-weight:700;text-transform:uppercase">{{ sheet.status }}</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:{{ c.text2 }};font-size:13.5px">Reference</span><span style="color:{{ c.text3 }};font-size:12.5px;font-family:ui-monospace,monospace">{{ sheet.ref }}</span></div>
+        </div>
+        <button onClick="{{ closeSheet }}" style="width:100%;height:48px;border-radius:16px;background:{{ c.surface }};backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid {{ c.border }};color:{{ c.text }};font-size:14.5px;font-weight:700;margin-top:20px;cursor:pointer">Close</button>
+      </div>
+    </div>
+    </sc-if>
+
+    <div style="position:absolute;bottom:0;left:0;right:0;z-index:95;height:30px;display:flex;justify-content:center;align-items:flex-end;padding-bottom:8px;pointer-events:none">
+      <div style="width:135px;height:5px;border-radius:100px;background:{{ c.indicator }}"></div>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+
+class Component extends DCLogic {
+  carouselRef = React.createRef();
+  state = {
+    screen: 'login',
+    theme: 'dark',
+    login: { id: '', pw: '', show: false, err: '', loading: false },
+    reg: { user: '', email: '', phone: '', pw: '', pw2: '', agree: false, showPw: false, loading: false },
+    resultsFilter: 'all',
+    toast: null,
+    sheet: null,
+    notif: { push: true, email: false, promo: true },
+    security: { bio: true, twofa: false },
+    drawerOpen: false,
+    drawerExpanded: { matka: true, delhi: false, kolkata: false },
+    kffTab: 'results',
+    bannerIndex: 0,
+    daily: { claimedToday: false, streakDay: 1 },
+    category: 'andar',
+  };
+
+  setScreen = (s) => this.setState({ screen: s });
+  toggleTheme = () => this.setState((s) => ({ theme: s.theme === 'dark' ? 'light' : 'dark' }));
+
+  showToast = (text, tone) => {
+    clearTimeout(this._t);
+    this.setState({ toast: { text, tone: tone || 'default' } });
+    this._t = setTimeout(() => this.setState({ toast: null }), 2400);
+  };
+
+  onLoginId = (e) => { const v = e.target.value; this.setState((s) => ({ login: { ...s.login, id: v, err: '' } })); };
+  onLoginPw = (e) => { const v = e.target.value; this.setState((s) => ({ login: { ...s.login, pw: v, err: '' } })); };
+  toggleLoginPw = () => this.setState((s) => ({ login: { ...s.login, show: !s.login.show } }));
+  onForgot = () => this.showToast('Password reset link sent');
+  submitLogin = (e) => {
+    e.preventDefault();
+    const { id, pw } = this.state.login;
+    if (!id.trim() || !pw.trim()) { this.setState((s) => ({ login: { ...s.login, err: 'Please fill in all fields' } })); return; }
+    this.setState((s) => ({ login: { ...s.login, loading: true } }));
+    setTimeout(() => {
+      this.setState((s) => ({ login: { ...s.login, loading: false }, screen: 'home' }));
+      this.showToast('Welcome back, Alex', 'success');
+    }, 850);
+  };
+  goRegister = () => this.setState({ screen: 'register' });
+  goLogin = () => this.setState({ screen: 'login' });
+
+  onRegUser = (e) => { const v = e.target.value; this.setState((s) => ({ reg: { ...s.reg, user: v } })); };
+  onRegEmail = (e) => { const v = e.target.value; this.setState((s) => ({ reg: { ...s.reg, email: v } })); };
+  onRegPhone = (e) => { const v = e.target.value; this.setState((s) => ({ reg: { ...s.reg, phone: v } })); };
+  onRegPw = (e) => { const v = e.target.value; this.setState((s) => ({ reg: { ...s.reg, pw: v } })); };
+  onRegPw2 = (e) => { const v = e.target.value; this.setState((s) => ({ reg: { ...s.reg, pw2: v } })); };
+  toggleRegPw = () => this.setState((s) => ({ reg: { ...s.reg, showPw: !s.reg.showPw } }));
+  toggleAgree = () => this.setState((s) => ({ reg: { ...s.reg, agree: !s.reg.agree } }));
+  submitRegister = (e) => {
+    e.preventDefault();
+    this.setState((s) => ({ reg: { ...s.reg, loading: true } }));
+    setTimeout(() => {
+      this.setState((s) => ({ reg: { ...s.reg, loading: false }, screen: 'home' }));
+      this.showToast('Account created', 'success');
+    }, 850);
+  };
+
+  setFilter = (f) => this.setState({ resultsFilter: f });
+  goWallet = () => this.setState({ screen: 'wallet' });
+  goResults = () => this.setState({ screen: 'results' });
+  goProfile = () => this.setState({ screen: 'profile' });
+  onSeeGames = () => this.showToast('Full game library coming soon');
+  onBell = () => this.showToast('No new notifications');
+  onDeposit = () => this.showToast('Deposit flow coming soon');
+  onWithdraw = () => this.showToast('Withdrawal flow coming soon');
+  openSheet = (tx) => this.setState({ sheet: tx });
+  closeSheet = () => this.setState({ sheet: null });
+  stop = (e) => e.stopPropagation();
+  toggleNotif = (k) => this.setState((s) => ({ notif: { ...s.notif, [k]: !s.notif[k] } }));
+  toggleSecurity = (k) => this.setState((s) => ({ security: { ...s.security, [k]: !s.security[k] } }));
+  setDark = () => this.setState({ theme: 'dark' });
+  setLight = () => this.setState({ theme: 'light' });
+  logout = () => { this.setState({ screen: 'login' }); this.showToast('Logged out'); };
+
+  openDrawer = () => this.setState({ drawerOpen: true });
+  closeDrawer = () => this.setState({ drawerOpen: false });
+  toggleDrawerGroup = (key) => this.setState((s) => ({ drawerExpanded: { ...s.drawerExpanded, [key]: !s.drawerExpanded[key] } }));
+  goKolkataFF = (tab) => this.setState({ screen: 'kolkataff', drawerOpen: false, kffTab: tab || 'results' });
+  goHome = () => this.setState({ screen: 'home' });
+  setKffTab = (k) => this.setState({ kffTab: k });
+  goRewardsScreen = () => this.setState({ screen: 'rewards', drawerOpen: false });
+  onSupport = () => this.showToast('Opening support chat...');
+  nextBanner = () => this.setState((s) => ({ bannerIndex: (s.bannerIndex + 1) % 2 }));
+  prevBanner = () => this.setState((s) => ({ bannerIndex: (s.bannerIndex + 1) % 2 }));
+  setBannerIndex = (i) => this.setState({ bannerIndex: i });
+  scrollGamesNext = () => { if (this.carouselRef.current) this.carouselRef.current.scrollBy({ left: 200, behavior: 'smooth' }); };
+  setCategory = (k) => this.setState({ category: k });
+  scrollGamesPrev = () => { if (this.carouselRef.current) this.carouselRef.current.scrollBy({ left: -200, behavior: 'smooth' }); };
+  onCategoryClick = (label) => { this.closeDrawer(); this.showToast(label + ' coming soon'); };
+  claimDaily = () => {
+    if (this.state.daily.claimedToday) { this.showToast('Already claimed today'); return; }
+    const rewards = [5, 10, 15, 20, 25, 35, 50];
+    const bonus = rewards[(this.state.daily.streakDay - 1) % rewards.length];
+    this.setState((s) => ({ daily: { ...s.daily, claimedToday: true } }));
+    this.showToast('Claimed \u20B9' + bonus + ' bonus!', 'success');
+  };
+
+  renderVals() {
+    const s = this.state;
+    const dark = s.theme === 'dark';
+    const c = dark ? {
+      bg: '#0A0A0A',
+      bgGradient: 'radial-gradient(circle at 50% -10%, rgba(217,165,33,0.12), transparent 45%), linear-gradient(180deg,#0D0D0D 0%, #080808 100%)',
+      surface: 'rgba(120,120,128,0.22)', surfaceHi: 'rgba(120,120,128,0.32)',
+      border: 'rgba(255,255,255,0.14)', borderHi: 'rgba(255,255,255,0.22)',
+      text: '#FFFFFF', text2: 'rgba(255,255,255,0.66)', text3: '#A7A7A7',
+      gold: '#D9A521', goldGrad: 'linear-gradient(135deg,#F6DF91 0%, #F2C94C 42%, #9A6510 100%)', goldSoft: 'rgba(217,165,33,0.18)',
+      navBg: 'rgba(120,120,128,0.26)', inputBg: 'rgba(255,255,255,0.05)',
+      shadow: '0 16px 40px rgba(0,0,0,0.5), inset 1px 1px 1px rgba(255,255,255,0.13), inset -1px -1px 1px rgba(255,255,255,0.04)', indicator: 'rgba(255,255,255,0.75)',
+    } : {
+      bg: '#F8F4E9',
+      bgGradient: 'radial-gradient(circle at 50% -10%, rgba(154,101,16,0.10), transparent 45%), linear-gradient(180deg,#FCF9F0 0%, #F2ECDC 100%)',
+      surface: 'rgba(255,255,255,0.48)', surfaceHi: 'rgba(255,255,255,0.75)',
+      border: 'rgba(0,0,0,0.08)', borderHi: 'rgba(0,0,0,0.14)',
+      text: '#221B0F', text2: 'rgba(34,27,15,0.62)', text3: 'rgba(34,27,15,0.42)',
+      gold: '#9A6510', goldGrad: 'linear-gradient(135deg,#F6DF91 0%, #D9A521 48%, #9A6510 100%)', goldSoft: 'rgba(154,101,16,0.15)',
+      navBg: 'rgba(255,255,255,0.5)', inputBg: 'rgba(154,101,16,0.05)',
+      shadow: '0 16px 34px rgba(154,101,16,0.10), inset 1px 1px 1px rgba(255,255,255,0.65), inset -1px -1px 1px rgba(255,255,255,0.35)', indicator: 'rgba(34,27,15,0.3)',
+    };
+    const success = '#3FCB86', danger = '#E8615F', dangerSoft = dark ? 'rgba(232,97,95,0.35)' : 'rgba(232,97,95,0.4)', pending = dark ? '#9AA3B5' : '#7A8496';
+    const successSoft = dark ? 'rgba(63,203,134,0.16)' : 'rgba(63,203,134,0.14)';
+    const dangerSoftBg = dark ? 'rgba(232,97,95,0.16)' : 'rgba(232,97,95,0.14)';
+    const pendingSoft = dark ? 'rgba(154,163,181,0.16)' : 'rgba(122,132,150,0.14)';
+
+    const fmt = (n) => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    const games = [
+      { id: 1, name: 'Golden Wheel', tag: 'Hot' },
+      { id: 2, name: 'Diamond Rush', tag: 'New' },
+      { id: 3, name: 'Royal Dice', tag: '' },
+      { id: 4, name: 'High Card', tag: '' },
+    ];
+
+    const iconFor = (status) => status === 'win'
+      ? { glyph: React.createElement('svg', { width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none' }, React.createElement('path', { d: 'M4 12l5 5L20 6', stroke: 'currentColor', strokeWidth: 2.6, strokeLinecap: 'round', strokeLinejoin: 'round' })), color: success, softBg: successSoft }
+      : status === 'loss'
+      ? { glyph: React.createElement('svg', { width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none' }, React.createElement('path', { d: 'M6 6l12 12M18 6L6 18', stroke: 'currentColor', strokeWidth: 2.6, strokeLinecap: 'round' })), color: danger, softBg: dangerSoftBg }
+      : { glyph: React.createElement('svg', { width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none' }, React.createElement('circle', { cx: 12, cy: 12, r: 9, stroke: 'currentColor', strokeWidth: 2 }), React.createElement('path', { d: 'M12 7v5l3 3', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' })), color: pending, softBg: pendingSoft };
+
+    const resultsRaw = [
+      { id: 1, game: 'Golden Wheel', date: 'Today, 4:12 PM', amount: 128.5, status: 'win' },
+      { id: 2, game: 'Royal Dice', date: 'Today, 2:47 PM', amount: -40, status: 'loss' },
+      { id: 3, game: 'Diamond Rush', date: 'Yesterday, 9:03 PM', amount: 75, status: 'win' },
+      { id: 4, game: 'High Card', date: 'Yesterday, 6:20 PM', amount: -25, status: 'loss' },
+      { id: 5, game: 'Golden Wheel', date: 'Aug 17, 8:11 PM', amount: 0, status: 'pending' },
+      { id: 6, game: 'Royal Dice', date: 'Aug 16, 5:30 PM', amount: 210, status: 'win' },
+    ].map((r) => {
+      const ic = iconFor(r.status);
+      return { ...r, iconGlyph: ic.glyph, color: ic.color, softBg: ic.softBg, accent: r.status === 'win' ? ic.color : 'transparent', amountLabel: r.status === 'pending' ? '—' : fmt(r.amount) };
+    });
+
+    const recentResults = resultsRaw.slice(0, 3);
+    const filteredResults = s.resultsFilter === 'all' ? resultsRaw : resultsRaw.filter((r) => r.status === s.resultsFilter);
+
+    const filterDefs = [['all', 'All'], ['win', 'Wins'], ['loss', 'Losses'], ['pending', 'Pending']];
+    const filters = filterDefs.map(([key, label]) => {
+      const active = s.resultsFilter === key;
+      return { key, label, bg: active ? c.goldGrad : 'transparent', color: active ? '#171205' : c.text2, onClick: () => this.setFilter(key) };
+    });
+
+    const txIcon = (type) => type === 'deposit'
+      ? { glyph: React.createElement('svg', { width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none' }, React.createElement('path', { d: 'M12 19V5M5 12l7-7 7 7', stroke: 'currentColor', strokeWidth: 2.4, strokeLinecap: 'round', strokeLinejoin: 'round' })), color: c.gold, softBg: c.goldSoft }
+      : type === 'withdraw'
+      ? { glyph: React.createElement('svg', { width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none' }, React.createElement('path', { d: 'M12 5v14M5 12l7 7 7-7', stroke: 'currentColor', strokeWidth: 2.4, strokeLinecap: 'round', strokeLinejoin: 'round' })), color: c.text2, softBg: c.surfaceHi }
+      : type === 'win'
+      ? { glyph: React.createElement('svg', { width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none' }, React.createElement('path', { d: 'M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 17l-6.2 3.4 1.6-6.8L2.2 9l6.9-.7z', stroke: 'currentColor', strokeWidth: 1.6, strokeLinejoin: 'round' })), color: success, softBg: successSoft }
+      : { glyph: React.createElement('svg', { width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none' }, React.createElement('path', { d: 'M6 6l12 12M18 6L6 18', stroke: 'currentColor', strokeWidth: 2.4, strokeLinecap: 'round' })), color: danger, softBg: dangerSoftBg };
+
+    const statusColorFor = (st) => st === 'completed' ? c.text2 : st === 'pending' ? pending : danger;
+
+    const transactionsRaw = [
+      { id: 1, type: 'deposit', label: 'Card Deposit', date: 'Today, 3:02 PM', amount: 200, status: 'completed' },
+      { id: 2, type: 'win', label: 'Golden Wheel Win', date: 'Today, 4:12 PM', amount: 128.5, status: 'completed' },
+      { id: 3, type: 'withdraw', label: 'Bank Withdrawal', date: 'Yesterday, 11:00 AM', amount: -150, status: 'pending' },
+      { id: 4, type: 'loss', label: 'Royal Dice', date: 'Yesterday, 2:47 PM', amount: -40, status: 'completed' },
+      { id: 5, type: 'deposit', label: 'Apple Pay Deposit', date: 'Aug 16', amount: 100, status: 'failed' },
+      { id: 6, type: 'win', label: 'Royal Dice Win', date: 'Aug 16', amount: 210, status: 'completed' },
+    ];
+    const transactions = transactionsRaw.map((t) => {
+      const ic = txIcon(t.type);
+      const tx = { ...t, iconGlyph: ic.glyph, color: t.amount < 0 ? c.text : ic.color, softBg: ic.softBg, amountLabel: (t.amount < 0 ? '-' : '+') + fmt(Math.abs(t.amount)).slice(1), statusColor: statusColorFor(t.status), ref: 'TXN-' + (10000 + t.id) };
+      tx.onClick = () => this.openSheet(tx);
+      return tx;
+    });
+
+    const quickActions = [
+      { key: 'deposit', label: 'Deposit', onClick: this.onDeposit, glyph: React.createElement('svg', { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none' }, React.createElement('path', { d: 'M12 19V5M5 12l7-7 7 7', stroke: 'currentColor', strokeWidth: 2.2, strokeLinecap: 'round', strokeLinejoin: 'round' })) },
+      { key: 'withdraw', label: 'Withdraw', onClick: this.onWithdraw, glyph: React.createElement('svg', { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none' }, React.createElement('path', { d: 'M12 5v14M5 12l7 7 7-7', stroke: 'currentColor', strokeWidth: 2.2, strokeLinecap: 'round', strokeLinejoin: 'round' })) },
+      { key: 'results', label: 'Results', onClick: this.goResults, glyph: React.createElement('svg', { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none' }, React.createElement('path', { d: 'M4 20V11M12 20V4M20 20v-7', stroke: 'currentColor', strokeWidth: 2.2, strokeLinecap: 'round' })) },
+      { key: 'rewards', label: 'Rewards', onClick: () => this.showToast('Rewards coming soon'), glyph: React.createElement('svg', { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none' }, React.createElement('path', { d: 'M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 17l-6.2 3.4 1.6-6.8L2.2 9l6.9-.7z', stroke: 'currentColor', strokeWidth: 1.8, strokeLinejoin: 'round' })) },
+    ];
+
+    const navDefs = [['home', 'Home'], ['games', 'Games'], ['wallet', 'Wallet'], ['results', 'Results'], ['profile', 'Profile']];
+    const navItems = navDefs.map(([key, label]) => {
+      const active = s.screen === key;
+      return { key, label, color: active ? c.gold : c.text3, isHome: key === 'home', isGames: key === 'games', isWallet: key === 'wallet', isResults: key === 'results', isProfile: key === 'profile', onClick: () => this.setScreen(key) };
+    });
+    const featuredGame = games[0];
+    const onPlayNow = () => this.showToast('Game launching soon');
+
+    const quickLinks = [
+      { key: 'home', label: 'Home', onClick: () => { this.setScreen('home'); this.closeDrawer(); } },
+      { key: 'rewards', label: 'Daily Rewards', onClick: this.goRewardsScreen },
+    ];
+    const categoryDefs = ['Slots', 'Dice', 'Mines', 'Aviator', 'Keno', 'Color Prediction', 'Andar Bahar', 'Teen Patti', 'Lottery'];
+    const gameCategories = categoryDefs.map((label) => ({ key: label, label, onClick: () => this.onCategoryClick(label) }));
+    const drawerGroupDefs = [
+      { key: 'matka', emoji: '\u{1F451}', title: 'Satta Matka Play Online', items: ['Single', 'Jodi', 'Single Patti', 'Double Patti', 'Triple Patti', 'Half Sangam', 'Full Sangam', 'Jodi Chart List', 'Panel Chart List', 'How To Play', 'Satta Matka Guessing Forum', 'Satta Matka Tips & Tricks'] },
+      { key: 'delhi', emoji: '\u{1F451}', title: 'Delhi Satta King', items: ['Play Game', 'Jodi Charts', 'How To Play', 'Delhi Satta Guessing Forum'] },
+      { key: 'kolkata', emoji: '\u{1F525}', title: 'Kolkata FF Fatafat', items: ['Single', 'Patti', 'KolkataFF Chart', 'How To Play'] },
+    ];
+    const drawerGroups = drawerGroupDefs.map((g) => {
+      const open = !!s.drawerExpanded[g.key];
+      const kffTabByLabel = { Single: 'single', Patti: 'patti', 'KolkataFF Chart': 'chart' };
+      return {
+        ...g, open,
+        headerBg: g.key === 'kolkata' && open ? success : c.surfaceHi,
+        titleColor: g.key === 'kolkata' && open ? '#0A0A0A' : c.text,
+        chevronRotate: open ? 'rotate(180deg)' : 'rotate(0deg)',
+        onToggle: g.key === 'kolkata' ? () => this.goKolkataFF() : () => this.toggleDrawerGroup(g.key),
+        items: g.items.map((label) => ({
+          label,
+          onClick: (g.key === 'kolkata' && kffTabByLabel[label]) ? () => this.goKolkataFF(kffTabByLabel[label]) : () => this.onCategoryClick(label),
+        })),
+      };
+    });
+
+    const kffTabDefs = [
+      ['results', 'FF Results', '\u{1F4C8}'], ['single', 'Single Digit', '8'], ['patti', 'Patti', '\u{1F3AF}'],
+      ['chart', 'FF Chart', '\u{1F4CA}'], ['history', 'FF History', '\u{21BA}'],
+    ];
+    const kffTabs = kffTabDefs.map(([key, label, glyph]) => {
+      const active = s.kffTab === key;
+      return { key, label, glyph, active, border: active ? c.gold : c.border, bg: active ? c.goldSoft : c.surface, color: active ? c.gold : c.text2, onClick: () => this.setKffTab(key) };
+    });
+    const kffResultsTab = kffTabs[0];
+    const kffSecondaryTabs = kffTabs.slice(1);
+    const kffBazis = [
+      { name: '1st Bazi', short: '1st', time: '10:20 AM', patti: '589', single: '2' },
+      { name: '2nd Bazi', short: '2nd', time: '11:50 AM', patti: '489', single: '1' },
+      { name: '3rd Bazi', short: '3rd', time: '01:20 PM', patti: '127', single: '0' },
+      { name: '4th Bazi', short: '4th', time: '02:50 PM', patti: '159', single: '5' },
+    ];
+    const kffLive = { badge: 'LIVE', name: '8th Bazi', time: '08:50 PM', status: 'Awaited' };
+    const kffTodaySingles = kffBazis.map((b) => b.single);
+    const kffDigits = Array.from({ length: 10 }, (_, i) => {
+      const hit = kffTodaySingles.includes(String(i));
+      return { value: i, border: hit ? c.gold : c.border, bg: hit ? c.goldSoft : c.surface, color: hit ? c.gold : c.text2 };
+    });
+    const kffChartRows = [
+      { date: '19 Aug', values: ['589-2', '489-1', '127-0', '159-5'] },
+      { date: '18 Aug', values: ['340-7', '812-1', '256-3', '901-0'] },
+      { date: '17 Aug', values: ['678-1', '234-9', '590-4', '445-3'] },
+      { date: '16 Aug', values: ['123-6', '789-4', '367-6', '812-1'] },
+      { date: '15 Aug', values: ['901-0', '456-5', '234-9', '678-1'] },
+    ];
+    const kffHistoryRows = [
+      { date: '18 August 2026', final: '901-0' },
+      { date: '17 August 2026', final: '445-3' },
+      { date: '16 August 2026', final: '812-1' },
+      { date: '15 August 2026', final: '678-1' },
+      { date: '14 August 2026', final: '590-4' },
+      { date: '13 August 2026', final: '234-9' },
+    ];
+
+    const bannersRaw = [
+      { title: 'Weekend Boost', subtitle: 'Earn 2x bonus coins today' },
+      { title: 'Lottery Launch', subtitle: 'Play the new daily lottery draw' },
+    ];
+    const currentBanner = bannersRaw[s.bannerIndex];
+    const bannerDots = bannersRaw.map((b, i) => ({ key: i, active: i === s.bannerIndex, color: i === s.bannerIndex ? c.gold : c.border, onClick: () => this.setBannerIndex(i) }));
+
+    const exclusiveGames = games.map((g) => ({ ...g, ribbon: 'EXCLUSIVE' }));
+
+    const rewardSchedule = [5, 10, 15, 20, 25, 35, 50].map((amount, i) => {
+      const day = i + 1;
+      const st = day < s.daily.streakDay || (day === s.daily.streakDay && s.daily.claimedToday) ? 'claimed' : day === s.daily.streakDay ? 'today' : 'upcoming';
+      return { day, amount, state: st, bg: st === 'today' ? c.goldGrad : c.surface, color: st === 'today' ? '#171205' : st === 'claimed' ? success : c.text3, border: st === 'today' ? 'transparent' : c.border };
+    });
+    const todayBonus = [5, 10, 15, 20, 25, 35, 50][(s.daily.streakDay - 1) % 7];
+
+    const pw = s.reg.pw;
+    const pwReqs = [
+      { label: 'At least 8 characters', met: pw.length >= 8 },
+      { label: 'One number', met: /\d/.test(pw) },
+      { label: 'One uppercase letter', met: /[A-Z]/.test(pw) },
+    ].map((r) => ({ ...r, color: r.met ? success : c.text3 }));
+    const regValid = s.reg.user.trim() && s.reg.email.trim() && pw.length >= 8 && /\d/.test(pw) && /[A-Z]/.test(pw) && s.reg.pw2 === pw && s.reg.agree;
+
+    const sepRow = (isLast) => isLast ? 'transparent' : c.border;
+
+    const accountRows = [
+      { key: 'edit', label: 'Edit Profile', onClick: () => this.showToast('Coming soon'), glyph: React.createElement('svg', { width: 17, height: 17, viewBox: '0 0 24 24', fill: 'none' }, React.createElement('path', { d: 'M4 20l4-1 11-11-3-3L5 16z', stroke: 'currentColor', strokeWidth: 2, strokeLinejoin: 'round' })), sep: c.border },
+      { key: 'info', label: 'Account Information', onClick: () => this.showToast('Coming soon'), glyph: React.createElement('svg', { width: 17, height: 17, viewBox: '0 0 24 24', fill: 'none' }, React.createElement('circle', { cx: 12, cy: 12, r: 9, stroke: 'currentColor', strokeWidth: 2 }), React.createElement('path', { d: 'M12 8h.01M11 12h1v5h1', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' })), sep: c.border },
+      { key: 'verify', label: 'Verification', detail: 'Verified', onClick: () => this.showToast('Identity verified'), glyph: React.createElement('svg', { width: 17, height: 17, viewBox: '0 0 24 24', fill: 'none' }, React.createElement('path', { d: 'M12 3l7 3v6c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V6z', stroke: 'currentColor', strokeWidth: 2, strokeLinejoin: 'round' })), sep: 'transparent' },
+    ];
+    accountRows[accountRows.length - 1].sep = 'transparent';
+
+    const statTiles = [
+      { label: 'Games Played', value: '128' },
+      { label: 'Win Rate', value: '54%' },
+      { label: 'Total Won', value: fmt(2340) },
+      { label: 'Member Since', value: 'Jan 2025' },
+    ];
+
+    const darkOn = dark;
+    const goToggleStyle = (active) => active ? { bg: c.goldGrad, color: '#171205' } : { bg: 'transparent', color: c.text2 };
+    const dToggle = goToggleStyle(darkOn), lToggle = goToggleStyle(!darkOn);
+
+    const notifRows = [
+      { key: 'push', label: 'Push Notifications', on: s.notif.push, onClick: () => this.toggleNotif('push') },
+      { key: 'email', label: 'Email Alerts', on: s.notif.email, onClick: () => this.toggleNotif('email') },
+      { key: 'promo', label: 'Promotions', on: s.notif.promo, onClick: () => this.toggleNotif('promo') },
+    ].map((r, i, arr) => ({ ...r, trackBg: r.on ? c.gold : c.border, thumbLeft: r.on ? '21px' : '2px', sep: i === arr.length - 1 ? 'transparent' : c.border }));
+
+    const securityRows = [
+      { key: 'bio', label: 'Biometric Login', detail: s.security.bio ? 'Enabled via Face ID' : 'Disabled', on: s.security.bio, onClick: () => this.toggleSecurity('bio') },
+      { key: 'twofa', label: 'Two-Factor Authentication', detail: s.security.twofa ? 'Enabled' : 'Not enabled', on: s.security.twofa, onClick: () => this.toggleSecurity('twofa') },
+    ].map((r, i, arr) => ({ ...r, trackBg: r.on ? c.gold : c.border, thumbLeft: r.on ? '21px' : '2px', sep: i === arr.length - 1 ? 'transparent' : c.border }));
+
+    const accountSettingsRows = [
+      { key: 'pw', label: 'Change Password', onClick: () => this.showToast('Coming soon'), sep: c.border },
+      { key: 'priv', label: 'Privacy & Data', onClick: () => this.showToast('Coming soon'), sep: 'transparent' },
+    ];
+
+    const moreRows = [
+      { key: 'lang', label: 'Language', detail: 'English', onClick: () => this.showToast('Coming soon'), sep: c.border },
+      { key: 'help', label: 'Help Center', onClick: () => this.showToast('Opening support...'), sep: c.border },
+      { key: 'contact', label: 'Contact Support', onClick: () => this.showToast('Opening chat...'), sep: 'transparent' },
+    ];
+
+    const toastTone = s.toast && s.toast.tone;
+    const toastBg = toastTone === 'success' ? successSoft : c.surfaceHi;
+    const toastDot = toastTone === 'success' ? success : c.gold;
+
+    return {
+      c, success, danger, dangerSoft, pending,
+      isLogin: s.screen === 'login', isRegister: s.screen === 'register', isHome: s.screen === 'home',
+      isProfile: s.screen === 'profile', isResults: s.screen === 'results', isWallet: s.screen === 'wallet', isSettings: s.screen === 'settings',
+      showNav: ['home', 'games', 'wallet', 'results', 'profile', 'rewards'].includes(s.screen),
+      isGames: s.screen === 'games', featuredGame, onPlayNow, isRewards: s.screen === 'rewards',
+      isKolkataFF: s.screen === 'kolkataff', goKolkataFF: this.goKolkataFF, goHome: this.goHome,
+      drawerOpen: s.drawerOpen, openDrawer: this.openDrawer, closeDrawer: this.closeDrawer, onSupport: this.onSupport,
+      quickLinks, gameCategories, drawerGroups, currentBanner, bannerDots, prevBanner: this.prevBanner, nextBanner: this.nextBanner,
+      kffTabs, kffResultsTab, kffSecondaryTabs, kffBazis, kffLive,
+      kffIsResults: s.kffTab === 'results', kffIsSingle: s.kffTab === 'single', kffIsPatti: s.kffTab === 'patti', kffIsChart: s.kffTab === 'chart', kffIsHistory: s.kffTab === 'history',
+      kffDigits, kffChartRows, kffHistoryRows,
+      exclusiveGames, carouselRef: this.carouselRef, scrollGamesNext: this.scrollGamesNext, scrollGamesPrev: this.scrollGamesPrev,
+      rewardSchedule, todayBonus, streakDay: s.daily.streakDay, claimedToday: s.daily.claimedToday, claimDaily: this.claimDaily,
+      claimBtnBg: s.daily.claimedToday ? c.border : c.goldGrad, claimBtnColor: s.daily.claimedToday ? c.text3 : '#171205', claimBtnLabel: s.daily.claimedToday ? 'Claimed for Today' : ('Claim \u20B9' + todayBonus),
+      coinsBig: (3200).toLocaleString('en-US'), coinsC: (3200).toLocaleString('en-US') + 'C', cashSmall: fmt(1284.5), cashSmall2: (1284.5).toLocaleString('en-IN', { minimumFractionDigits: 2 }),
+      categoryTabs: [['andar', 'Andar Bahar'], ['teen', 'Teen Patti']].map(([key, label]) => {
+        const active = s.category === key;
+        return { key, label, bg: active ? c.goldGrad : 'transparent', color: active ? '#171205' : c.text2, onClick: () => this.setCategory(key) };
+      }),
+      topWinners: [
+        { name: 'Payel B.', amount: 162709, rankLabel: '\u{1F947}' },
+        { name: 'Rajkumar G.', amount: 33108, rankLabel: '\u{1F948}' },
+        { name: 'Rahul A.', amount: 2166, rankLabel: '\u{1F949}' },
+        { name: 'Sandip S.', amount: 2045, rankLabel: '#4' },
+        { name: 'Raj K.', amount: 1449, rankLabel: '#5' },
+      ].map((w, i, arr) => ({ ...w, initial: w.name[0], amountLabel: '\u20B9' + w.amount.toLocaleString('en-IN'), rankColor: i < 3 ? c.gold : c.text3, sep: i === arr.length - 1 ? 'transparent' : c.border })),
+      liveFeed: [
+        { name: 'Payel B.', game: 'Andar Bahar', amount: 19, timeAgo: '4 minutes ago' },
+        { name: 'Aman K.', game: 'Teen Patti', amount: 340, timeAgo: '6 minutes ago' },
+        { name: 'Priya S.', game: 'Andar Bahar', amount: 85, timeAgo: '9 minutes ago' },
+        { name: 'Vikram T.', game: 'Teen Patti', amount: 1250, timeAgo: '12 minutes ago' },
+      ].map((f) => ({ ...f, initial: f.name[0], amountLabel: '\u20B9' + f.amount.toLocaleString('en-IN') })),
+      navItems, quickActions, games, recentResults, filteredResults, filters, hasResults: filteredResults.length > 0, noResults: filteredResults.length === 0,
+      transactions, statTiles, accountRows, pwReqs, regDisabled: !regValid,
+      regBtnBg: regValid ? c.goldGrad : c.border, regBtnColor: regValid ? '#171205' : c.text3,
+      agreeBorder: s.reg.agree ? c.gold : c.border, agreeBg: s.reg.agree ? c.goldGrad : 'transparent',
+      login: { ...s.login, pwType: s.login.show ? 'text' : 'password', notLoading: !s.login.loading, hide: !s.login.show },
+      loginIdErr: s.login.err ? danger : c.border,
+      reg: { ...s.reg, pwType: s.reg.showPw ? 'text' : 'password', notLoading: !s.reg.loading },
+      onLoginId: this.onLoginId, onLoginPw: this.onLoginPw, toggleLoginPw: this.toggleLoginPw, onForgot: this.onForgot, submitLogin: this.submitLogin, goRegister: this.goRegister, goLogin: this.goLogin,
+      onRegUser: this.onRegUser, onRegEmail: this.onRegEmail, onRegPhone: this.onRegPhone, onRegPw: this.onRegPw, onRegPw2: this.onRegPw2, toggleRegPw: this.toggleRegPw, toggleAgree: this.toggleAgree, submitRegister: this.submitRegister,
+      goWallet: this.goWallet, goResults: this.goResults, goProfile: this.goProfile, onSeeGames: this.onSeeGames, onBell: this.onBell, onDeposit: this.onDeposit, onWithdraw: this.onWithdraw,
+      sheet: s.sheet, closeSheet: this.closeSheet, stop: this.stop, logout: this.logout,
+      fmtBalance: fmt(1284.5), fmtCoins: (3200).toLocaleString('en-US'), lottery: true,
+      setDark: this.setDark, setLight: this.setLight, darkBg: dToggle.bg, darkColor: dToggle.color, lightBg: lToggle.bg, lightColor: lToggle.color,
+      accountSettingsRows, notifRows, securityRows, moreRows,
+      toast: s.toast, toastBottom: s.screen === 'settings' || s.screen === 'login' || s.screen === 'register' ? 40 : 100, toastBg, toastDot,
+    };
+  }
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+:root, :root[data-theme="dark"] {
+  --sb-bg: #0a0a0a; --sb-bg-gradient: radial-gradient(circle at 50% -10%, rgb(217 165 33 / 12%), transparent 45%), linear-gradient(180deg, #0d0d0d 0%, #080808 100%);
+  --sb-surface: rgb(120 120 128 / 22%); --sb-surface-strong: rgb(120 120 128 / 32%); --sb-input: rgb(255 255 255 / 5%); --sb-nav: rgb(120 120 128 / 26%); --sb-border: rgb(255 255 255 / 14%); --sb-border-strong: rgb(255 255 255 / 22%);
+  --sb-text: #fff; --sb-text-secondary: rgb(255 255 255 / 66%); --sb-text-tertiary: #a7a7a7;
+  --sb-gold: #d9a521; --sb-gold-gradient: linear-gradient(135deg, #f6df91 0%, #f2c94c 42%, #9a6510 100%); --sb-gold-soft: rgb(217 165 33 / 18%); --sb-gold-ink: #171205;
+  --sb-success: #3fcb86; --sb-success-soft: rgb(63 203 134 / 16%); --sb-danger: #e8615f; --sb-danger-soft: rgb(232 97 95 / 16%); --sb-pending: #9aa3b5;
+  --sb-shadow: 0 16px 40px rgb(0 0 0 / 50%), inset 1px 1px 1px rgb(255 255 255 / 13%), inset -1px -1px 1px rgb(255 255 255 / 4%); --sb-gold-shadow: 0 10px 26px var(--sb-gold-soft); --sb-indicator: rgb(255 255 255 / 75%);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --sb-bg: #f8f4e9; --sb-bg-gradient: radial-gradient(circle at 50% -10%, rgb(154 101 16 / 10%), transparent 45%), linear-gradient(180deg, #fcf9f0 0%, #f2ecdc 100%);
+  --sb-surface: rgb(255 255 255 / 48%); --sb-surface-strong: rgb(255 255 255 / 75%); --sb-input: rgb(154 101 16 / 5%); --sb-nav: rgb(255 255 255 / 50%); --sb-border: rgb(0 0 0 / 8%); --sb-border-strong: rgb(0 0 0 / 14%);
+  --sb-text: #221b0f; --sb-text-secondary: rgb(34 27 15 / 62%); --sb-text-tertiary: rgb(34 27 15 / 42%);
+  --sb-gold: #9a6510; --sb-gold-gradient: linear-gradient(135deg, #f6df91 0%, #d9a521 48%, #9a6510 100%); --sb-gold-soft: rgb(154 101 16 / 15%); --sb-gold-ink: #171205;
+  --sb-success: #278c58; --sb-success-soft: rgb(63 203 134 / 14%); --sb-danger: #c64745; --sb-danger-soft: rgb(232 97 95 / 14%); --sb-pending: #7a8496;
+  --sb-shadow: 0 16px 34px rgb(154 101 16 / 10%), inset 1px 1px 1px rgb(255 255 255 / 65%), inset -1px -1px 1px rgb(255 255 255 / 35%); --sb-gold-shadow: 0 10px 26px var(--sb-gold-soft); --sb-indicator: rgb(34 27 15 / 30%);
+  color-scheme: light;
+}

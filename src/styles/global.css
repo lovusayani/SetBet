@@ -1,0 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+html, body, #app { min-height: 100%; }
+body { margin: 0; min-width: 320px; background: var(--sb-bg); color: var(--sb-text); font-family: var(--sb-font-family); }
+*, *::before, *::after { box-sizing: border-box; }
+button, input { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+.app-view, .page { background: var(--sb-bg); }
+.page { background-image: var(--sb-bg-gradient); }
+.navbar, .navbar-bg { background: transparent; color: var(--sb-text); }
+.navbar .title { color: var(--sb-text); }
+.sb-safe-content { padding: calc(env(safe-area-inset-top, 0px) + var(--sb-space-7)) var(--sb-space-7) calc(env(safe-area-inset-bottom, 0px) + 108px); max-width: var(--sb-content-max); margin: 0 auto; }
+.placeholder-card { max-width: 520px; margin: 80px auto; padding: var(--sb-space-12); text-align: center; border-radius: var(--sb-radius-3xl); color: var(--sb-text); }
+.placeholder-card svg { display: block; margin: 0 auto var(--sb-space-7); color: var(--sb-gold); }
+.placeholder-card h2 { margin: 0 0 var(--sb-space-3); }.placeholder-card p { margin: 0; color: var(--sb-text-secondary); line-height: 1.5; }
