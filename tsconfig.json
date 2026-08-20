@@ -1,1 +1,10 @@
-{"files":[],"references":[{"path":"./tsconfig.app.json"},{"path":"./tsconfig.node.json"}]}
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/shared-types" },
+    { "path": "./packages/api-client" },
+    { "path": "./packages/shared-config" },
+    { "path": "./apps/player" },
+    { "path": "./apps/admin" }
+  ]
+}

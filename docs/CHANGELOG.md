@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0 - 2026-08-20
+
+- Restructured SetBet into npm workspaces with independent player and admin applications.
+- Moved the existing Framework7 player to `apps/player` without redesigning its routes or behavior.
+- Added a React 19, Vite, Cladd, Lucide, and responsive CSS admin shell on port 5174.
+- Added protected admin route and role/permission foundations separated from player sessions.
+- Added placeholder admin routes for dashboard, users, results, games, transactions, notifications, settings, admin users, and audit logs.
+- Added shared types, browser-safe API client helpers, and non-sensitive shared configuration packages.
+- Added root commands for running, validating, and building both applications.
+- Documented the player, admin, security, development, and workspace boundaries.
+
 ## 0.3.0 - 2026-08-20
 
 - Replaced the root placeholder with the Aureum homepage from the approved design reference.

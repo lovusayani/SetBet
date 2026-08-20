@@ -1,6 +1,17 @@
 # SetBet
 
-SetBet is a mobile-first, casino-inspired PWA game built with React, TypeScript, Vite, and Framework7 React.
+SetBet is an npm-workspace repository containing the Aureum player application, a separate administration console, and shared frontend contracts.
+
+## Applications
+
+- `apps/player` — existing mobile-first Framework7 React player application on `http://localhost:5173`.
+- `apps/admin` — desktop-first React, Vite, and Cladd administration foundation on `http://localhost:5174`.
+
+## Shared packages
+
+- `packages/shared-types` — cross-application TypeScript contracts, including admin roles and permissions.
+- `packages/api-client` — browser-safe request helpers with no server credentials.
+- `packages/shared-config` — public application constants and API path names.
 
 ## Quick start
 
@@ -9,8 +20,6 @@ npm install
 npm run dev
 ```
 
-See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the development workflow and [AGENTS.md](AGENTS.md) for permanent project instructions.
+Run one application with `npm run dev:player` or `npm run dev:admin`. Run all validation with `npm run typecheck`, `npm run lint`, and `npm run build`.
 
-## Current scope
-
-The repository currently contains the product foundation, reusable design system, PWA metadata, and completed client-side Login and Registration interfaces. Dashboard, Results, Wallet, Profile, and Settings remain route placeholders; game features and backend authentication are intentionally not implemented yet.
+See [Player App](docs/PLAYER_APP.md), [Admin Panel](docs/ADMIN_PANEL.md), and [Development](docs/DEVELOPMENT.md) for details.

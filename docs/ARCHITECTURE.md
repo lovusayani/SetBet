@@ -1,13 +1,32 @@
 # Architecture
 
-`src/main.tsx` bootstraps Framework7 React, initializes the persisted theme, and loads global styles. `src/routes` owns route definitions, `src/pages` owns page-level composition, and `src/components` is grouped by reusable UI domain. The first production-ready primitives live in `components/ui`, with composed navigation, game, wallet, and profile patterns in their domain folders. `src/services` is reserved for API/integration boundaries, `src/store` for shared client state when needed, and `src/types` for shared TypeScript contracts.
+SetBet is an npm workspace with independently runnable player and admin frontends plus browser-safe shared packages.
 
-`/design-system/` is the isolated visual preview route. It is the place to validate reusable primitives before composing them into product pages.
+```text
+apps/
+  player/          Framework7 React player PWA and local player auth API plugin
+  admin/           React + Vite + Cladd administration console
+packages/
+  shared-types/    Shared TypeScript interfaces, roles, and permissions
+  api-client/      Credential-safe HTTP client helpers
+  shared-config/   Public constants and endpoint names
+docs/              Product, architecture, design, and workflow documentation
+```
 
-The root route now composes the production homepage in `HomePage`, including session-aware welcome content, promotional and game discovery sections, leaderboard/activity surfaces, the application drawer, and shared primary navigation. Game-specific experiences remain routed to placeholders until their individual product phases begin.
+## Player boundary
 
-Authenticated application screens compose `AppScreen`, which owns the persistent Aureum top bar, animated accordion drawer, and optional bottom navigation. Profile and Settings are production page compositions; theme choice is applied through semantic dark/light tokens and persisted locally. Kolkata FF is implemented as a routed page family under `/kolkata-ff/`, with shared tab navigation for results, single digits, Patti, chart, history, and play instructions.
+`apps/player` preserves the original application architecture. `src/main.tsx` bootstraps Framework7; pages, routes, UI components, themes, navigation, and Kolkata FF screens remain within the player workspace. Its Vite development plugin exposes `/api/auth`, while `server/auth.ts` performs scrypt password and Neon session operations on the server side. The workspace root `.env.local` is loaded only by player tooling and is never bundled into browser code.
 
-Authentication presentation is isolated in `LoginPage` and `RegistrationPage`, backed by reusable `AuthLayout` and `AuthField` components. Shared Zod schemas in `src/validation/auth.ts` keep browser and API validation aligned. The Vite development server exposes the local `/api/auth` boundary, with scrypt password hashes and HTTP-only session cookies persisted in Neon Postgres. Schema migrations live in `server/schema.sql`; production hosting for the API remains a deployment-phase decision.
+## Admin boundary
 
-Vite serves the app and TypeScript project references support separate app and tooling checks. PWA install metadata lives in `public/manifest.webmanifest`; service-worker/offline caching is intentionally deferred.
+`apps/admin` is a separate React 19 application using Cladd and Tailwind CSS 4 as required by Cladd, with custom Aureum administration tokens layered on top. It has a desktop-first responsive shell, lightweight history routing, dark/light themes, and placeholders for each management area.
+
+Admin authorization is intentionally separate from player authorization. `AdminAuthProvider` uses an admin-specific session key for the UI preview, `ProtectedAdminRoute` enforces permission contracts, and admin API paths are namespaced under `/api/admin`. The preview identity is not production authentication and grants no server capability.
+
+## Shared boundaries
+
+Shared packages may contain public contracts and browser-safe helpers only. Database URLs, password logic, session signing, and privileged operations must remain in server-side modules. Neither frontend may import the Neon connection string.
+
+## Database
+
+Neon PostgreSQL remains the database. Existing player schema migrations stay in `apps/player/server/schema.sql` and run through the root `npm run db:migrate` command. No admin database schema or privileged API is introduced in this foundation phase.

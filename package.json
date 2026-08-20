@@ -1,40 +1,33 @@
 {
-  "name": "setbet",
+  "name": "setbet-workspace",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.4.0",
   "type": "module",
+  "workspaces": ["apps/*", "packages/*"],
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "concurrently -n player,admin -c yellow,cyan \"npm run dev:player\" \"npm run dev:admin\"",
+    "dev:player": "npm run dev --workspace @setbet/player",
+    "dev:admin": "npm run dev --workspace @setbet/admin",
+    "build": "npm run build:packages && npm run build:player && npm run build:admin",
+    "build:packages": "npm run typecheck --workspace @setbet/shared-types && npm run typecheck --workspace @setbet/api-client && npm run typecheck --workspace @setbet/shared-config",
+    "build:player": "npm run build --workspace @setbet/player",
+    "build:admin": "npm run build --workspace @setbet/admin",
+    "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "typecheck": "tsc -b --pretty false",
-    "test:auth-validation": "tsx scripts/check-auth-validation.ts",
-    "db:migrate": "tsx --env-file=.env.local scripts/migrate.ts",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "@neondatabase/serverless": "^1.1.0",
-    "framework7": "^8.3.4",
-    "framework7-react": "^8.3.4",
-    "lucide-react": "^0.468.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-hook-form": "^7.53.2",
-    "tsx": "^4.23.12",
-    "zod": "^3.23.8"
+    "test:auth-validation": "npm run test:auth-validation --workspace @setbet/player",
+    "db:migrate": "npm run db:migrate --workspace @setbet/player",
+    "preview:player": "npm run preview --workspace @setbet/player",
+    "preview:admin": "npm run preview --workspace @setbet/admin"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",
     "@types/node": "^26.2.0",
-    "@types/react": "^18.3.18",
-    "@types/react-dom": "^18.3.5",
-    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.2.1",
     "eslint": "^9.17.0",
-    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.16",
     "globals": "^15.14.0",
     "typescript": "~5.6.2",
-    "typescript-eslint": "^8.18.2",
-    "vite": "^6.0.5"
+    "typescript-eslint": "^8.18.2"
   }
 }
