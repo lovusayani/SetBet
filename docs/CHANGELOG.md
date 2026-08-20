@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 - 2026-08-20
+
+- Replaced the root placeholder with the Aureum homepage from the approved design reference.
+- Added responsive promotions, game discovery, winners, trust, results, drawer, and five-item navigation experiences.
+- Connected homepage account details to the authenticated session and wired available actions to application routes.
+- Added a shared persistent top bar and an animated, mobile-friendly accordion drawer without a redundant close control.
+- Added Profile and Settings screens with persistent dark/light theme selection and theme-aware controls.
+- Implemented and connected Kolkata FF live results, single digit, Patti, chart, history, and How To Play screens.
+
 ## 0.2.0 - 2026-08-19
 
 - Codified the approved Aureum references into reusable dark/light design tokens and shared UI components.

@@ -4,6 +4,10 @@
 
 `/design-system/` is the isolated visual preview route. It is the place to validate reusable primitives before composing them into product pages.
 
-Authentication presentation is isolated in `LoginPage` and `RegistrationPage`, backed by reusable `AuthLayout` and `AuthField` components. Client-side Zod validation is adapted for React Hook Form in `src/utils/zodResolver.ts`; no authentication service or persistence is present yet.
+The root route now composes the production homepage in `HomePage`, including session-aware welcome content, promotional and game discovery sections, leaderboard/activity surfaces, the application drawer, and shared primary navigation. Game-specific experiences remain routed to placeholders until their individual product phases begin.
+
+Authenticated application screens compose `AppScreen`, which owns the persistent Aureum top bar, animated accordion drawer, and optional bottom navigation. Profile and Settings are production page compositions; theme choice is applied through semantic dark/light tokens and persisted locally. Kolkata FF is implemented as a routed page family under `/kolkata-ff/`, with shared tab navigation for results, single digits, Patti, chart, history, and play instructions.
+
+Authentication presentation is isolated in `LoginPage` and `RegistrationPage`, backed by reusable `AuthLayout` and `AuthField` components. Shared Zod schemas in `src/validation/auth.ts` keep browser and API validation aligned. The Vite development server exposes the local `/api/auth` boundary, with scrypt password hashes and HTTP-only session cookies persisted in Neon Postgres. Schema migrations live in `server/schema.sql`; production hosting for the API remains a deployment-phase decision.
 
 Vite serves the app and TypeScript project references support separate app and tooling checks. PWA install metadata lives in `public/manifest.webmanifest`; service-worker/offline caching is intentionally deferred.
